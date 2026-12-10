@@ -9,6 +9,7 @@
     d.setAttribute("data-look", arcade ? "arcade" : "coral");
     d.setAttribute("data-theme", arcade || g("pl-mode") === "dark" ? "dark" : "light");
     d.setAttribute("data-preset", "coral");
+    d.setAttribute("data-glass", g("pl-glass") === "light" ? "light" : "full");   // v83: Light glass is a calmer strength of the same look
     // text size: a smooth slider (v45) stores a number like 1.07; the older Small/Large/Extra large letters still work
     var fs = g("pl-fs") || "m", FSN = { s: .92, m: 1, l: 1.12, xl: 1.25 }, fz = FSN[fs] || parseFloat(fs);
     if (!(fz >= .8 && fz <= 1.4)) { fz = 1; fs = "m"; }

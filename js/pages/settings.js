@@ -84,15 +84,14 @@ async function saveMyDetails() {
 // ---------- appearance (this device) ----------
 function syncAppearance() {
   const mode = lsGet("pl-mode") === "dark" ? "dark" : "light", fs = lsGet("pl-fs") || "m";
-  const arcade = lsGet("pl-look") === "arcade";
-  document.querySelectorAll("#lookSeg [data-look]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.look === (arcade ? "arcade" : "coral"))));
-  $("modeSeg").hidden = arcade; $("motionSeg").hidden = arcade;
-  $("lookHint").textContent = arcade ? "Arcade is always dark. Switch back to Coral Dusk for Light." : "Coral Dusk, in Light or Dark below.";
+  const glass = lsGet("pl-glass") === "light" ? "light" : "full";
+  document.querySelectorAll("#lookSeg [data-glass]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.glass === glass)));
+  $("lookHint").textContent = glass === "light" ? "Light glass: less blur and shine, more solid surfaces." : "Full glass: frosted, shiny and see-through.";
   document.querySelectorAll("#set-look [data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
   fsSync();
   // motion, dock and vibrations
   document.querySelectorAll("#motionSeg button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.motion === M.preset)));
-  $("motionHint").textContent = arcade ? "Arcade is always crisp: quick and exact, no bounce." : reduced() ? "Your phone is set to reduce motion, so animations are kept short." : ({ calm: "Smooth and quick, hardly any bounce.", lively: "A little stretch and bounce.", jelly: "Stretchy and wobbly. The fun one." })[M.preset];
+  $("motionHint").textContent = reduced() ? "Your phone is set to reduce motion, so animations are kept short." : ({ calm: "Smooth and quick, hardly any bounce.", lively: "A little stretch and bounce.", jelly: "Stretchy and wobbly. The fun one." })[M.preset];
   const six = fitsSix(), tabs = six ? M.tabs : 4;
   document.querySelectorAll("#dockSizeSeg button").forEach(b => { b.setAttribute("aria-pressed", String(+b.dataset.tabs === tabs)); b.disabled = b.dataset.tabs === "6" && !six; });
   const picks = $("dockPicks"); picks.hidden = tabs === 6;
@@ -219,7 +218,7 @@ async function onClick(ev) {
   if (d.acctdel !== undefined) { readAccts(); acctRows.splice(+d.acctdel, 1); if (!acctRows.length) acctRows.push({ bank: "", name: "", last4: "" }); renderAccts(); return; }
   try {
     if (b.id === "saveSettings") return saveMyDetails();
-    if (d.look) { lsSet("pl-look", d.look === "arcade" ? "arcade" : ""); window.plApplyTheme(); syncAppearance(); changed(); }
+    if (d.glass) { lsSet("pl-glass", d.glass === "light" ? "light" : ""); window.plApplyTheme(); syncAppearance(); }
     else if (d.mode) { lsSet("pl-mode", d.mode === "dark" ? "dark" : ""); window.plApplyTheme(); syncAppearance(); }
     else if (d.motion) { M.preset = PRESETS[d.motion] ? d.motion : "lively"; motionSaved(); }
     else if (d.tabs) { M.tabs = d.tabs === "6" ? 6 : 4; motionSaved(); }

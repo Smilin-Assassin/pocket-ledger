@@ -53,6 +53,7 @@ A household in the Maldives wants to know, at any moment, **how much is left to 
 
 ## Release history (newest first)
 
+- December 2026 (pl-v83): **Light glass.** Settings › Appearance › Glass: Full glass (the default) or Light glass, the same look calmer (less blur and shine, more solid cards, a fainter colour mesh). Saved per device (pl-glass); works in Light and Dark.
 - December 2026 (pl-v82): **No glow.** The coloured halo under the Add and primary buttons and the glowing scan line are gone; buttons keep a small neutral shadow. (pl-v81 below.)
 - December 2026 (pl-v81): **Liquid Glass: a brand new look that replaces Coral Dusk and Arcade.** Cool mist (Light) or midnight (Dark), one electric-blue accent and soft pastel chart colours, a colour mesh behind the page, and frosted glass with a light-catching edge on the cards, the Dashboard top (on wide screens), the phone dock, side menu, month switcher, Quick add, sheets, chat, dropdowns, toasts and buttons. The Look choice in Settings is gone (a saved Arcade choice is ignored) and the Arcade test (g30) became the Liquid Glass test. Phones that can't blur, or that ask for reduced transparency, get the same shapes in plain solid colours.
 - November 2026 (pl-v80): **The amount no longer jumps when the roll ends.** The rolling copy sat about a pixel lower than the real amount, so "MVR" and the digits shifted up as the roll finished. The copy is now lined up with the real amount by measuring both.

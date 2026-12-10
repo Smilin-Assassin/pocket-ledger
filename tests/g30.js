@@ -34,9 +34,17 @@ const { start, loadState, URL0 } = require("./lib");
   const halo = await p.evaluate(() => [".hero-panel [data-go-add]", ".primary"].map(q => { const e = document.querySelector(q); return e ? getComputedStyle(e).boxShadow : ""; }).join(" | "));
   check(!/rgba?\(45, 85, 240/.test(halo) && !/color\(srgb/.test(halo), "no coloured glow under the Add and primary buttons", halo);
 
-  // the Look choice is gone
+  // Settings › Appearance › Glass: Full glass (default) or Light glass
   await T.nav("settings/look");
-  check(await p.$eval("#lookSeg", e => e.closest(".field").getBoundingClientRect().height) === 0, "the Look choice is hidden in Settings");
+  check(await attr("data-glass") === "full", "Full glass is the default", await attr("data-glass"));
+  await p.click('#lookSeg [data-glass="light"]'); await p.waitForTimeout(300);
+  check(await attr("data-glass") === "light" && await p.$eval('#lookSeg [data-glass="light"]', e => e.getAttribute("aria-pressed")) === "true", "tapping Light glass switches it on");
+  const lt = await p.evaluate(() => ({ card: getComputedStyle(document.querySelector(".panel")).backgroundColor, dock: getComputedStyle(document.querySelector(".dk-isl")).backdropFilter }));
+  check(lt.card === "rgba(255, 255, 255, 0.9)" && /blur\(10px\)/.test(lt.dock), "Light glass: more solid cards and a lighter blur", lt);
+  await reopen();
+  check(await attr("data-glass") === "light", "Light glass is remembered");
+  await p.evaluate(() => localStorage.removeItem("pl-glass")); await reopen();
+  check(await attr("data-glass") === "full", "back to Full glass");
 
   // Dark
   await p.evaluate(() => localStorage.setItem("pl-mode", "dark")); await reopen();
