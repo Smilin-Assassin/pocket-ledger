@@ -30,6 +30,10 @@ const { start, loadState, URL0 } = require("./lib");
   const addBg = await cs('.hero-panel [data-go-add]', "backgroundColor");
   check(addBg === "rgb(45, 85, 240)", "Add keeps a solid colour so its text stays readable", addBg);
 
+  // no glow: the buttons carry no coloured halo (only a small neutral shadow)
+  const halo = await p.evaluate(() => [".hero-panel [data-go-add]", ".primary"].map(q => { const e = document.querySelector(q); return e ? getComputedStyle(e).boxShadow : ""; }).join(" | "));
+  check(!/rgba?\(45, 85, 240/.test(halo) && !/color\(srgb/.test(halo), "no coloured glow under the Add and primary buttons", halo);
+
   // the Look choice is gone
   await T.nav("settings/look");
   check(await p.$eval("#lookSeg", e => e.closest(".field").getBoundingClientRect().height) === 0, "the Look choice is hidden in Settings");
