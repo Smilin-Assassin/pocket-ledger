@@ -1,53 +1,50 @@
-// g30 (v71): Arcade, a second look beside Coral Dusk. Chosen in Settings › Appearance, always dark, remembered on this device,
-// Coral Dusk stays the default and keeps its own Light and Dark; switching back restores it.
+// g30 (v81): Liquid Glass, the app's one look (it replaced Coral Dusk and Arcade). Light and Dark; the colour mesh behind the page; frosted glass on the
+// dock, cards, month switcher and buttons; the Look choice is gone and a saved Arcade choice is ignored; blur and reduced-transparency fallbacks exist.
+const fs = require("fs"), path = require("path");
 const { start, loadState, URL0 } = require("./lib");
 
 (async () => {
   const T = await start({ seed: loadState("2"), users: { "adam@x.com": "secret12" }, context: { viewport: { width: 393, height: 852 } } }), { p, check } = T;
-  console.log("g30: Arcade look");
+  console.log("g30: Liquid Glass");
   await T.login("adam@x.com", "#home");
   const attr = n => p.evaluate(n => document.documentElement.getAttribute(n), n);
-  const bg = () => p.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  const reopen = async () => { await p.goto("about:blank"); await p.goto(URL0 + "#home"); await p.waitForTimeout(1300); };
+  const cs = (sel, prop) => p.evaluate(([s, q]) => getComputedStyle(document.querySelector(s))[q], [sel, prop]);
+  const reopen = async () => { await p.goto("about:blank"); await p.goto(URL0 + "#home"); await p.waitForTimeout(1800); };
 
-  check(await attr("data-look") === "coral" && await attr("data-theme") === "light", "Coral Dusk light is still the default", [await attr("data-look"), await attr("data-theme")]);
-  await T.nav("settings/look");
-  const looks = await p.$$eval("#lookSeg button", b => b.map(x => x.textContent.trim()));
-  check(JSON.stringify(looks) === '["Coral Dusk","Arcade"]', "Appearance offers Coral Dusk and Arcade", looks);
-  check(await p.$eval('#lookSeg [data-look="coral"]', b => b.getAttribute("aria-pressed")) === "true", "Coral Dusk is marked as chosen");
-  check(await p.$eval("#modeSeg", e => getComputedStyle(e).display) !== "none", "Light and Dark are offered with Coral Dusk");
-
-  await p.click('#lookSeg [data-look="arcade"]'); await p.waitForTimeout(700);
-  check(await attr("data-look") === "arcade" && await attr("data-theme") === "dark" && await bg() === "rgb(20, 18, 22)", "Arcade: always dark, deep plum page", [await attr("data-look"), await bg()]);
-  check(await p.evaluate(() => localStorage.getItem("pl-look")) === "arcade", "saved on this device");
-  check(await p.$eval("#modeSeg", e => getComputedStyle(e).display) === "none", "Light and Dark are hidden while Arcade is on");
-  check(await p.$eval("#motionSeg", e => getComputedStyle(e).display) === "none" && /crisp/.test(await p.$eval("#motionHint", e => e.textContent)), "Calm / Lively / Jelly are hidden: Arcade is always crisp");
-  const spring = await p.evaluate(async () => { const m = await import("./js/motion.js"); const q = m.params(); return [q.zeta, q.stretch]; });
-  check(spring[0] > 1 && spring[1] === 0, "Arcade motion has no bounce or stretch", spring);
-  const f = await p.evaluate(() => ({ h: getComputedStyle(document.querySelector("h1, h2")).fontFamily, body: getComputedStyle(document.body).fontFamily, link: [...document.querySelectorAll('link[rel="stylesheet"]')].map(l => l.href).find(h => /fonts\.googleapis/.test(h)) || "" }));
-  check(/^"?Chakra Petch/.test(f.h) && /^"?Nunito/.test(f.body) && /Chakra\+Petch/.test(f.link), "Chakra Petch for headings, Nunito for text", f);
-  const sh = await p.evaluate(() => { const c = document.querySelector(".panel"); return { r: getComputedStyle(c).clipPath.slice(0, 7), b: getComputedStyle(c).backgroundColor }; });
-  check(sh.r === "polygon" && sh.b === "rgb(38, 34, 47)", "cut-corner cards on a plum surface", sh);
-  check(await p.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), "no sideways scrolling in Arcade");
-  await T.nav("home"); await p.waitForTimeout(500);
-  const ring = await p.evaluate(() => { const r = document.getElementById("catRing"); return [...r.querySelectorAll("path.seg")].slice(0, 1).map(c => getComputedStyle(c).fill); });
-  check(ring[0] === "rgb(255, 122, 69)", "the ring keeps the orange for the biggest category", ring);
-
-  const hud = await p.evaluate(() => { const h = document.getElementById("arcadeHud"); return { shown: !h.hidden && h.offsetParent !== null, strip: [...h.querySelectorAll(".ar-strip small")].map(x => x.textContent), bars: h.querySelectorAll(".ar-map rect").length, today: !!h.querySelector(".ar-map .td"), cats: h.querySelectorAll(".ar-cat").length, ringHidden: getComputedStyle(document.querySelector(".hero-ring")).display === "none", fits: h.scrollWidth <= h.clientWidth + 1 }; });
-  check(hud.shown && JSON.stringify(hud.strip) === '["Income","Spent","Saved","Left"]' && hud.bars >= 28 && hud.today && hud.cats >= 1 && hud.ringHidden && hud.fits, "Arcade Dashboard: Income / Spent / Saved / Left strip, month map with today, top categories, no ring, nothing cut off", hud);
-  await p.click(".ar-cat"); await p.waitForTimeout(600);
-  check(await p.evaluate(() => location.hash.startsWith("#entries") || !!document.querySelector("#pg-entries:not([hidden])")), "a category row opens its entries");
-  await T.nav("home");
+  // an old saved Arcade choice no longer does anything
+  await p.evaluate(() => { localStorage.setItem("pl-look", "arcade"); localStorage.setItem("pl-mode", "light"); });
   await reopen();
-  check(await attr("data-look") === "arcade" && await attr("data-theme") === "dark", "Arcade stays after reopening");
-  await T.nav("settings/look"); await p.click('#lookSeg [data-look="coral"]');
-  check(await p.$eval("#motionSeg", e => getComputedStyle(e).display) !== "none", "Coral Dusk keeps its Calm / Lively / Jelly choice"); await p.waitForTimeout(700);
-  check(await attr("data-look") === "coral" && await attr("data-theme") === "light" && await bg() !== "rgb(20, 18, 22)", "back to Coral Dusk light, nothing lost");
-  await T.nav("home"); await p.waitForTimeout(500);
-  check(await p.evaluate(() => document.getElementById("arcadeHud").hidden && getComputedStyle(document.querySelector(".hero-ring")).display !== "none"), "Coral Dusk Dashboard still has its ring, no HUD");
-  check(!(await p.evaluate(() => localStorage.getItem("pl-look"))), "the choice is cleared");
-  await T.nav("settings/look"); await p.click('#modeSeg [data-mode="dark"]'); await p.waitForTimeout(600);
-  check(await attr("data-look") === "coral" && await attr("data-theme") === "dark" && await bg() === "rgb(18, 18, 20)", "Coral Dusk dark is unchanged (graphite)", await bg());
-  check(T.errs.length === 0, "no errors", T.errs.slice(0, 3));
+  check(await attr("data-look") === "coral" && await attr("data-theme") === "light", "a saved Arcade choice is ignored: Light glass", [await attr("data-look"), await attr("data-theme")]);
+  const bgLight = await p.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  check(bgLight === "rgb(238, 242, 249)", "Light: cool mist page", bgLight);
+
+  // the colour mesh and the glass
+  const mesh = await p.evaluate(() => { const b = getComputedStyle(document.body, "::before"); return { pos: b.position, bg: b.backgroundImage.slice(0, 15), pe: b.pointerEvents }; });
+  check(mesh.pos === "fixed" && /radial-gradient/.test(mesh.bg) && mesh.pe === "none", "a fixed colour mesh sits behind the page and never takes a tap", mesh);
+  const dock = await cs(".dk-isl", "backdropFilter");
+  check(/blur\(20px\)/.test(dock) && /saturate\(1\.8\)/.test(dock), "the dock is frosted glass (blur 20px, saturation 180%)", dock);
+  const card = await p.evaluate(() => { const c = getComputedStyle(document.querySelector("#pg-home .panel")); return { bg: c.backgroundColor, bf: c.backdropFilter }; });
+  check(card.bg === "rgba(255, 255, 255, 0.74)" && /blur/.test(card.bf), "Dashboard cards are frosted glass", card);
+  check(/blur/.test(await cs(".monthnav", "backdropFilter")), "the month switcher is glass");
+  check(/inset/.test(await cs(".dk-isl", "boxShadow")) && /inset/.test(await cs(".monthnav", "boxShadow")), "glass has the light-catching inset rim and layered shadows");
+  const addBg = await cs('.hero-panel [data-go-add]', "backgroundColor");
+  check(addBg === "rgb(45, 85, 240)", "Add keeps a solid colour so its text stays readable", addBg);
+
+  // the Look choice is gone
+  await T.nav("settings/look");
+  check(await p.$eval("#lookSeg", e => e.closest(".field").getBoundingClientRect().height) === 0, "the Look choice is hidden in Settings");
+
+  // Dark
+  await p.evaluate(() => localStorage.setItem("pl-mode", "dark")); await reopen();
+  const bgDark = await p.evaluate(() => getComputedStyle(document.body).backgroundColor);
+  check(await attr("data-theme") === "dark" && bgDark === "rgb(9, 11, 18)", "Dark: midnight page", bgDark);
+  const cardD = await p.evaluate(() => getComputedStyle(document.querySelector("#pg-home .panel")).backgroundColor);
+  check(cardD === "rgba(24, 28, 44, 0.68)", "Dark cards are frosted midnight glass", cardD);
+
+  // the fallbacks are in the stylesheet (blur not supported, and the phone asks for reduced transparency)
+  const css = fs.readFileSync(path.join(__dirname, "..", "css", "app.css"), "utf8");
+  check(/@supports not \(\(backdrop-filter: blur\(1px\)\) or \(-webkit-backdrop-filter: blur\(1px\)\)\)/.test(css) && /@media \(prefers-reduced-transparency: reduce\)/.test(css), "fallbacks for no blur and for reduced transparency are there");
+  check(/-webkit-backdrop-filter/.test(css), "the -webkit- prefix is used for Android WebView");
+
   await T.end();
 })();

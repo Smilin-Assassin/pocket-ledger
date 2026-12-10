@@ -5,7 +5,7 @@
     // one look, Coral Dusk (v50), in light or dark, chosen by hand in Settings › Appearance (default light;
     // the old "Automatic" and every older theme choice simply land on light)
     // Arcade (v71) is a second look, dark only, picked in Settings › Appearance (pl-look); anything else is Coral Dusk
-    var arcade = g("pl-look") === "arcade";
+    var arcade = false;   // v81: Arcade was replaced by Liquid Glass; a saved pl-look is ignored
     d.setAttribute("data-look", arcade ? "arcade" : "coral");
     d.setAttribute("data-theme", arcade || g("pl-mode") === "dark" ? "dark" : "light");
     d.setAttribute("data-preset", "coral");

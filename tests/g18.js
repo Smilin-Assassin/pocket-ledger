@@ -40,7 +40,7 @@ E(prev, 12, 40, "Transport", "Taxi", { maybeDup: "e4" });              // possib
   const lay = await p.evaluate(() => { const r = s => document.querySelector(s).getBoundingClientRect(), bg = s => getComputedStyle(document.querySelector(s)).backgroundImage + getComputedStyle(document.querySelector(s)).backgroundColor;
     return { hero: r(".hero-panel"), stats: r(".hero-stats"), month: r(".month-panel"), buds: r(".buds-panel"), recent: r(".recent-panel"), heroBg: bg(".hero-panel"), ring: !!document.querySelector("#catRing svg") && getComputedStyle(document.getElementById("catRing")).display !== "none" }; });
   check(lay.stats.top >= lay.month.top && lay.stats.bottom <= lay.month.bottom && lay.month.width > 900 && lay.hero.width > 900, "laptop: the month's numbers sit inside the wide This month card, under the wide cream top", lay);
-  check(/rgb\(246, 233, 222\)/.test(lay.heroBg), "the Left to spend panel is warm cream", lay.heroBg);
+  check(/rgba\(255, 255, 255, 0\.55\)|none/.test(lay.heroBg), "the Left to spend panel is frosted glass", lay.heroBg);
   check(Math.abs(lay.buds.top - lay.recent.top) < 2 && lay.buds.right < lay.recent.left, "budgets and latest entries side by side", [lay.buds, lay.recent]);
   check(lay.ring && /MVR\s?8,255/.test(await T.text(".hero-mid")), "the ring shows with Left to spend in its middle", await T.text(".hero-mid"));
   check((await p.$$("#catRing path.seg")).length === 6, "ring: every category is a part (6 here)");
@@ -66,7 +66,7 @@ E(prev, 12, 40, "Transport", "Taxi", { maybeDup: "e4" });              // possib
   check(one, "phone: cards stack in one column");
   // dark
   await p.evaluate(() => { localStorage.setItem("pl-mode", "dark"); window.plApplyTheme(); }); await p.waitForTimeout(200);
-  check(await p.evaluate(() => document.documentElement.getAttribute("data-theme")) === "dark" && await p.evaluate(() => getComputedStyle(document.body).backgroundColor) === "rgb(18, 18, 20)", "Dark is graphite");
+  check(await p.evaluate(() => document.documentElement.getAttribute("data-theme")) === "dark" && await p.evaluate(() => getComputedStyle(document.body).backgroundColor) === "rgb(9, 11, 18)", "Dark is midnight");
   check((await T.denied()).length === 0, "no rule denials", await T.denied());
   await T.end();
 })();

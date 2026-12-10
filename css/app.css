@@ -2,28 +2,28 @@
 /* Pocket Ledger styles: theme tokens, then the frame (side menu / tab bar), then each part. */
 :root {
   /* Coral Dusk (v50): the app's own look, light and dark, chosen by hand in Settings › Appearance */
-  --bg: #FBF7F3;
+  --bg: #EEF2F9;
   --surface: #FFFFFF;
-  --sunk: #F5ECE5;
-  --ink: #241A2E;
-  --ink-2: #4F4458;
-  --ink-3: #6B6070;
-  --line: #ECE4DC;
-  --accent: #2B1B3D;
+  --sunk: #E7ECF5;
+  --ink: #0F1424;
+  --ink-2: #39415A;
+  --ink-3: #566079;
+  --line: #D9E0EC;
+  --accent: #2D55F0;
   --accent-ink: #FFFFFF;
-  --coral: #C9461C;
+  --coral: #2D55F0;
   --coral-ink: #FFFFFF;
-  --hl: #FFE0CF;
-  --hl-ink: #2B1B3D;
-  --c-spent: #FF7A45;
-  --c-saved: #8E7BB5;
-  --c-left: #F2B233;
-  --c-bar: #FF7A45;
-  --ring-1: #FF7A45; --ring-2: #FF4D8D; --ring-3: #FFC145; --ring-4: #8E7BB5; --ring-5: #D9CEC5;
-  --neg: #B5381F;
-  --pos: #1B7A55;
-  --warn-bg: #FFF1D6;
-  --warn-ink: #7A4E00;
+  --hl: #DDE6FF;
+  --hl-ink: #14246E;
+  --c-spent: #FFA45C;
+  --c-saved: #A98BFF;
+  --c-left: #3CCFA6;
+  --c-bar: #6F93FF;
+  --ring-1: #6F93FF; --ring-2: #A98BFF; --ring-3: #3CCFD8; --ring-4: #FFA45C; --ring-5: #B8C0D2;
+  --neg: #C42B24;
+  --pos: #12875A;
+  --warn-bg: #FFF3D4;
+  --warn-ink: #6F4700;
   /* Nunito (v52): one rounded font for everything; headings and big numbers in its heavier weights */
   --f-display: "Nunito", "Segoe UI", system-ui, sans-serif;
   --f-body: "Nunito", "Segoe UI", system-ui, -apple-system, sans-serif;
@@ -32,11 +32,11 @@
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #121214; --surface: #1C1C20; --sunk: #28282D; --ink: #F2F2F4; --ink-2: #C9C9D0; --ink-3: #AEAEB6;
-  --line: #303036; --accent: #EE9A63; --accent-ink: #17171A; --coral: #C2652B; --coral-ink: #FFFFFF; --hl: #E8894D; --hl-ink: #17171A;
-  --c-spent: #E8894D; --c-saved: #B9A7D6; --c-left: #F2C14E; --c-bar: #E8894D;
-  --ring-1: #E8894D; --ring-2: #F2705A; --ring-3: #F2C14E; --ring-4: #B9A7D6; --ring-5: #6B7482;
-  --neg: #FF8A73; --pos: #6FD3A6; --warn-bg: #3A2A12; --warn-ink: #F4D08A;
+  --bg: #090B12; --surface: #141826; --sunk: #1E2335; --ink: #F2F5FC; --ink-2: #C3CADB; --ink-3: #A0A9BF;
+  --line: #2B3148; --accent: #8DABFF; --accent-ink: #0A1030; --coral: #8DABFF; --coral-ink: #0A1030; --hl: #2A3A78; --hl-ink: #E8EEFF;
+  --c-spent: #FFA45C; --c-saved: #A98BFF; --c-left: #3CCFA6; --c-bar: #8DABFF;
+  --ring-1: #7FA2FF; --ring-2: #B79CFF; --ring-3: #4FD6DE; --ring-4: #FFB070; --ring-5: #6B7690;
+  --neg: #FF8F86; --pos: #5BD6A4; --warn-bg: #3B2D12; --warn-ink: #F4D08A;
   color-scheme: dark;
 }
 .modeseg { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--sunk); border-radius: 10px; padding: 3px; gap: 3px; }
@@ -611,8 +611,8 @@ body.readonly .hero-acts [data-go-add], body.readonly .hero-acts [data-scan] { d
 
 /* ===================== motion: the dock, the liquid highlight, Quick add ===================== */
 /* everything here moves with transform/opacity only, so it stays on the GPU at any refresh rate */
-:root { --dk-edge: #E8D9CA; --dk-chip: #2B1B3D; --dk-chip-ink: #FFFFFF; --dk-tag: #2B1B3D; --dk-tag-ink: #FFFFFF; --dk-ros1: #FF7A45; --dk-ros1-ink: #2B1B3D; --dk-ros-edge: rgba(122, 40, 10, .45); --dk-bar: var(--surface); --dk-soft: color-mix(in srgb, var(--accent) 17%, var(--surface)); --dk-glass: color-mix(in srgb, var(--surface) 76%, transparent); --dk-shadow: color-mix(in srgb, var(--ink) 20%, transparent); }
-:root[data-theme="dark"] { --dk-bar: color-mix(in srgb, var(--surface) 40%, #000); --dk-edge: #0A0A0B; --dk-chip: #E8894D; --dk-chip-ink: #17171A; --dk-tag: #F2F2F4; --dk-tag-ink: #121214; --dk-ros1: #C2652B; --dk-ros1-ink: #FFFFFF; --dk-ros-edge: rgba(0, 0, 0, .55); }
+:root { --dk-edge: #D5DCEA; --dk-chip: #2D55F0; --dk-chip-ink: #FFFFFF; --dk-tag: #0F1424; --dk-tag-ink: #FFFFFF; --dk-ros1: #2D55F0; --dk-ros1-ink: #FFFFFF; --dk-ros-edge: rgba(15, 30, 120, .45); --dk-bar: var(--surface); --dk-soft: color-mix(in srgb, var(--accent) 17%, var(--surface)); --dk-glass: color-mix(in srgb, var(--surface) 76%, transparent); --dk-shadow: color-mix(in srgb, var(--ink) 20%, transparent); }
+:root[data-theme="dark"] { --dk-bar: color-mix(in srgb, var(--surface) 40%, #000); --dk-edge: #05060A; --dk-chip: #8DABFF; --dk-chip-ink: #0A1030; --dk-tag: #F2F5FC; --dk-tag-ink: #090B12; --dk-ros1: #8DABFF; --dk-ros1-ink: #0A1030; --dk-ros-edge: rgba(0, 0, 0, .55); }
 html { -webkit-tap-highlight-color: transparent; }
 .dk-wrap, .dk-sat, .qa-wrap { display: none; }
 @media (max-width: 899.98px) {
@@ -901,8 +901,8 @@ circle.rep-rest { stroke: var(--v-rest); } i.rep-rest { background: var(--v-rest
    spending ring, budgets and latest entries in three columns).
    ===================================================================================== */
 :root[data-preset="coral"] body { letter-spacing: -.005em; }
-:root[data-preset="coral"][data-theme="dark"] { --dk-bar: #222226; }
-:root[data-preset="coral"] :is(.panel, .summary, .bill, .stat-card, .xfer-card, .smart) { border: 0; border-radius: var(--r-card); box-shadow: 0 1px 2px rgba(43, 27, 61, .04), 0 6px 24px rgba(43, 27, 61, .06); }
+:root[data-preset="coral"][data-theme="dark"] { --dk-bar: #1B2033; }
+:root[data-preset="coral"] :is(.panel, .summary, .bill, .stat-card, .xfer-card, .smart) { border: 0; border-radius: var(--r-card); box-shadow: 0 1px 2px rgba(15, 20, 36, .04), 0 6px 24px rgba(15, 20, 36, .06); }
 :root[data-preset="coral"][data-theme="dark"] :is(.panel, .summary, .bill, .stat-card, .xfer-card, .smart) { box-shadow: none; }
 :root[data-preset="coral"] .panel { padding: 20px 22px; }
 :root[data-preset="coral"] :is(.primary, .tile-cfg .primary) { border-radius: 999px; padding: 12px 20px; }
@@ -976,18 +976,18 @@ circle.rep-rest { stroke: var(--v-rest); } i.rep-rest { background: var(--v-rest
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-areas: "head head" "cfg cfg" "stats hero" "split hero" "tiles tiles"; }
   :root[data-preset="coral"] .summary > .dash-head { grid-area: head; margin: -6px 0 -12px; }
   :root[data-preset="coral"] .summary > .tile-cfg { grid-area: cfg; }
-  :root[data-preset="coral"] .summary > .hero { grid-area: hero; flex-direction: column; align-items: stretch; justify-content: space-between; border-radius: var(--r-card); padding: 26px; min-height: 230px; box-shadow: 0 1px 2px rgba(43, 27, 61, .04), 0 6px 24px rgba(43, 27, 61, .06); }
+  :root[data-preset="coral"] .summary > .hero { grid-area: hero; flex-direction: column; align-items: stretch; justify-content: space-between; border-radius: var(--r-card); padding: 26px; min-height: 230px; box-shadow: 0 1px 2px rgba(15, 20, 36, .04), 0 6px 24px rgba(15, 20, 36, .06); }
   :root[data-preset="coral"][data-theme="dark"] .summary > .hero { box-shadow: none; }
   :root[data-preset="coral"] .summary .hero .big { font-size: 3.4rem; }
   :root[data-preset="coral"] .summary .hero-acts { justify-content: flex-start; }
   :root[data-preset="coral"] .summary > .stats { grid-area: stats; background: var(--surface); border-radius: var(--r-card) var(--r-card) 0 0; padding: 24px 24px 12px;
-    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 0; box-shadow: 0 -1px 2px rgba(43, 27, 61, .03); }
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 0; box-shadow: 0 -1px 2px rgba(15, 20, 36, .03); }
   :root[data-preset="coral"] .summary > .stats > div:nth-child(odd) { padding-left: 0; border-left: 0; }
   :root[data-preset="coral"] .summary > .stats .v { font-size: 1.6rem; }
-  :root[data-preset="coral"] .summary > [data-tile="split"] { grid-area: split; background: var(--surface); border-radius: 0 0 var(--r-card) var(--r-card); padding: 6px 24px 22px; margin-top: -16px; box-shadow: 0 6px 24px rgba(43, 27, 61, .06); }
+  :root[data-preset="coral"] .summary > [data-tile="split"] { grid-area: split; background: var(--surface); border-radius: 0 0 var(--r-card) var(--r-card); padding: 6px 24px 22px; margin-top: -16px; box-shadow: 0 6px 24px rgba(15, 20, 36, .06); }
   :root[data-preset="coral"][data-theme="dark"] .summary > :is(.stats, [data-tile="split"]) { box-shadow: none; }
   :root[data-preset="coral"] #pg-home > .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  :root[data-preset="coral"] #pg-home > .tiles > .tile.tile { background: var(--surface); border-radius: 20px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(43, 27, 61, .04), 0 6px 24px rgba(43, 27, 61, .06); }
+  :root[data-preset="coral"] #pg-home > .tiles > .tile.tile { background: var(--surface); border-radius: 20px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(15, 20, 36, .04), 0 6px 24px rgba(15, 20, 36, .06); }
   :root[data-preset="coral"] .grid2 { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "cats buds recent"; align-items: stretch; }
   :root[data-preset="coral"] .grid2 > .panel { align-content: start; }
   /* three narrow columns: a row's Edit / Delete show when you point at it */
@@ -1049,7 +1049,7 @@ circle.rep-rest { stroke: var(--v-rest); } i.rep-rest { background: var(--v-rest
 
 /* ===== v51: little moments of delight (js/delight.js). transform / opacity only, never in the way of a tap ===== */
 /* A: the logo opening */
-.splash { position: fixed; inset: 0; z-index: 80; background: #2B1B3D; display: grid; place-content: center; justify-items: center; gap: 18px; pointer-events: none; transition: opacity .3s ease; }
+.splash { position: fixed; inset: 0; z-index: 80; background: #0F1424; display: grid; place-content: center; justify-items: center; gap: 18px; pointer-events: none; transition: opacity .3s ease; }
 .splash.bye { opacity: 0; }
 .sp-seg { fill: none; stroke-width: 22; animation: spDraw .55s cubic-bezier(.3, .7, .3, 1) both; }
 @keyframes spDraw { from { stroke-dasharray: 0 200; } }
@@ -1074,7 +1074,7 @@ circle.rep-rest { stroke: var(--v-rest); } i.rep-rest { background: var(--v-rest
 @keyframes odoRoll { from { transform: translateY(0); } to { transform: translateY(var(--to)); } }
 .odo-hide { -webkit-text-fill-color: transparent !important; } /* not color: the rolling copy reads the amount's colour (v53 fix) */
 /* D: a coin drops into the ring by the + */
-.coin-pop { position: fixed; z-index: 45; right: 20px; bottom: calc(214px + env(safe-area-inset-bottom, 0px)); width: 56px; height: 56px; border-radius: 50%; background: #2B1B3D; box-shadow: 0 8px 24px rgba(43, 27, 61, .3); pointer-events: none; animation: coinBox 1.5s ease both; }
+.coin-pop { position: fixed; z-index: 45; right: 20px; bottom: calc(214px + env(safe-area-inset-bottom, 0px)); width: 56px; height: 56px; border-radius: 50%; background: #2D55F0; box-shadow: 0 8px 24px rgba(15, 20, 36, .3); pointer-events: none; animation: coinBox 1.5s ease both; }
 @media (min-width: 900px) { .coin-pop { bottom: 32px; right: 32px; } }
 .coin-ring { display: block; animation: coinPulse 1.5s ease both; }
 .coin { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #FFD166; box-shadow: inset 0 0 0 3px #E0A93B; animation: coinFall 1.5s both; }
@@ -1090,11 +1090,11 @@ circle.rep-rest { stroke: var(--v-rest); } i.rep-rest { background: var(--v-rest
 @keyframes burst { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 70% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)); } 100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); } }
 /* H: the scan beam */
 .scanviz { display: flex; justify-content: center; padding: 4px 0 14px; }
-.scanviz-doc { position: relative; width: 150px; height: 184px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 8px 24px rgba(43, 27, 61, .14); overflow: hidden; padding: 18px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 9px; }
+.scanviz-doc { position: relative; width: 150px; height: 184px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 8px 24px rgba(15, 20, 36, .14); overflow: hidden; padding: 18px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 9px; }
 .scanviz-doc i { display: block; height: 6px; border-radius: 3px; background: #EFE7E0; }
 .scanviz-doc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.scanviz-tint { position: absolute; inset: 0; background: rgba(255, 122, 69, .12); transform-origin: top; animation: scanTint 1.8s ease-in-out infinite alternate; }
-.scanviz-beam { position: absolute; left: -8px; right: -8px; top: 0; height: 4px; border-radius: 2px; background: #FF7A45; box-shadow: 0 0 14px 4px rgba(255, 122, 69, .55); animation: scanBeam 1.8s ease-in-out infinite alternate; }
+.scanviz-tint { position: absolute; inset: 0; background: rgba(79, 124, 255, .12); transform-origin: top; animation: scanTint 1.8s ease-in-out infinite alternate; }
+.scanviz-beam { position: absolute; left: -8px; right: -8px; top: 0; height: 4px; border-radius: 2px; background: #6F93FF; box-shadow: 0 0 14px 4px rgba(79, 124, 255, .55); animation: scanBeam 1.8s ease-in-out infinite alternate; }
 @keyframes scanBeam { from { transform: translateY(0); } to { transform: translateY(180px); } }
 @keyframes scanTint { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 .scanviz.still .scanviz-beam, .scanviz.still .scanviz-tint { display: none; }
@@ -1110,11 +1110,11 @@ h1, h2, h3, .hero .big, .fold-t b, .goal-top .pct, .loan-top .num { font-weight:
 /* ===== v61 PAPER CUT ON WARM CREAM: the top of the Dashboard is a layer, not a card. It holds the paper-cut ring (where the money went, Left to spend in
    its middle), one line about the month and Add / Scan. On phones it stays put (body.pin-home, set by pinSync in js/pages/home.js) and the cards slide
    up over it: Needs attention, This month, Budgets, Latest entries, Trends. ===== */
-:root[data-preset="coral"] { --hero: #F6E9DE; --hero-track: #E6D5C8; --hero-ink: #2B1B3D; --hero-ink-2: #6B5A66; --hero-neg: #B5381F; --hero-btn: rgba(43, 27, 61, .08);
-  --hero-c1: #FF7A45; --hero-c2: #FF4D8D; --hero-c3: #F2A91B; --hero-c4: #A58BD6; --hero-c5: #B9A99A; --hero-c6: #8E7FA3;
-  --stack-shadow: 0 -10px 28px rgba(43, 27, 61, .12); }
-:root[data-preset="coral"][data-theme="dark"] { --hero: #232327; --hero-track: #3A3A41; --hero-ink: #F2F2F4; --hero-ink-2: #AEAEB6; --hero-neg: #FFB5A1; --hero-btn: rgba(255, 255, 255, .12);
-  --hero-c1: #E8894D; --hero-c2: #F2705A; --hero-c3: #F2C14E; --hero-c4: #B9A7D6; --hero-c5: #8E98A6; --hero-c6: #6B7482; --stack-shadow: 0 -10px 28px rgba(0, 0, 0, .4); }
+:root[data-preset="coral"] { --hero: rgba(255, 255, 255, .55); --hero-track: rgba(15, 20, 36, .10); --hero-ink: #0F1424; --hero-ink-2: #444E69; --hero-neg: #C42B24; --hero-btn: rgba(15, 20, 36, .07);
+  --hero-c1: #6F93FF; --hero-c2: #A98BFF; --hero-c3: #3CCFD8; --hero-c4: #FFA45C; --hero-c5: #FF7FA3; --hero-c6: #B8C0D2;
+  --stack-shadow: 0 -10px 28px rgba(15, 20, 36, .12); }
+:root[data-preset="coral"][data-theme="dark"] { --hero: rgba(30, 35, 53, .55); --hero-track: rgba(255, 255, 255, .12); --hero-ink: #F2F5FC; --hero-ink-2: #B4BCD0; --hero-neg: #FFA9A1; --hero-btn: rgba(255, 255, 255, .12);
+  --hero-c1: #7FA2FF; --hero-c2: #B79CFF; --hero-c3: #4FD6DE; --hero-c4: #FFB070; --hero-c5: #FF8FB0; --hero-c6: #6B7690; --stack-shadow: 0 -10px 28px rgba(0, 0, 0, .4); }
 :root[data-preset="coral"] .hero-panel { background: var(--hero); color: var(--hero-ink); border-radius: 28px; padding: 18px 16px 20px; }
 :root[data-preset="coral"] .hero-panel .hero { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 12px; text-align: center; }
 :root[data-preset="coral"] .hero-ring { position: relative; width: min(268px, 100%); aspect-ratio: 1; container-type: inline-size; }
@@ -1158,7 +1158,7 @@ h1, h2, h3, .hero .big, .fold-t b, .goal-top .pct, .loan-top .num { font-weight:
 :root[data-preset="coral"] .month-panel .cat.c3 .fill { background: var(--hero-c3); } :root[data-preset="coral"] .month-panel .cat.c4 .fill { background: var(--hero-c4); }
 :root[data-preset="coral"] .month-panel .cat.c5 .fill { background: var(--hero-c5); } :root[data-preset="coral"] .month-panel .cat.c6 .fill { background: var(--hero-c6); }
 /* Needs attention: bills due, who owes whom and suggestions share one card, shown only when there is something */
-:root[data-preset="coral"] .attn { background: var(--surface); border-radius: 28px; padding: 18px 20px; display: grid; gap: 14px; box-shadow: 0 1px 2px rgba(43, 27, 61, .04), 0 6px 24px rgba(43, 27, 61, .06); align-content: start; }
+:root[data-preset="coral"] .attn { background: var(--surface); border-radius: 28px; padding: 18px 20px; display: grid; gap: 14px; box-shadow: 0 1px 2px rgba(15, 20, 36, .04), 0 6px 24px rgba(15, 20, 36, .06); align-content: start; }
 :root[data-preset="coral"][data-theme="dark"] .attn { box-shadow: none; }
 :root[data-preset="coral"] .attn > :is(.bills-bar, .owes, .smart) { background: none; box-shadow: none; border: 0; border-radius: 0; padding: 0; margin: 0; color: var(--ink); }
 :root[data-preset="coral"] .attn .bill { background: none; box-shadow: none; border-radius: 0; padding: 0; }
@@ -1192,143 +1192,124 @@ h1, h2, h3, .hero .big, .fold-t b, .goal-top .pct, .loan-top .num { font-weight:
 }
 @media (prefers-reduced-motion: reduce) { :root[data-preset="coral"] .hero-ring .seg { transition: none; } }
 
-/* ===== v71 ARCADE: a second look beside Coral Dusk (Settings › Appearance › Look). Dark only (theme.js sets data-theme="dark" with data-look="arcade").
-   Same layout and features; only colours, the heading font (Chakra Petch), small square corners and angled-corner buttons change. ===== */
-:root[data-look="arcade"][data-preset="coral"][data-theme="dark"] {
-  --bg: #141216; --surface: #26222F; --sunk: #332E40; --ink: #F2EDF4; --ink-2: #CFC8D6; --ink-3: #A59DAE; --line: #3A3548;
-  --accent: #FF7A45; --accent-ink: #1B0F0A; --coral: #FF7A45; --coral-ink: #1B0F0A; --hl: #FF7A45; --hl-ink: #1B0F0A;
-  --c-spent: #FF7A45; --c-saved: #FFD166; --c-left: #7CE3C8; --c-bar: #FF7A45;
-  --ring-1: #FF7A45; --ring-2: #FF8FB8; --ring-3: #FFD166; --ring-4: #B79CFF; --ring-5: #7CE3C8;
-  --neg: #FF9E7A; --pos: #7CE3C8; --warn-bg: #3A2A12; --warn-ink: #F4D08A;
-  --f-display: "Chakra Petch", "Nunito", "Segoe UI", system-ui, sans-serif;
-  --r: 4px; --r-card: 6px;
-  --dk-bar: #26222F; --dk-edge: #0A0A0B; --dk-chip: #FF7A45; --dk-chip-ink: #1B0F0A; --dk-tag: #F2EDF4; --dk-tag-ink: #141216;
-  --dk-ros1: #FF7A45; --dk-ros1-ink: #1B0F0A; --dk-ros-edge: rgba(0, 0, 0, .55);
-  --hero: #141216; --hero-track: #332E40; --hero-ink: #F2EDF4; --hero-ink-2: #A59DAE; --hero-neg: #FF9E7A; --hero-btn: rgba(255, 255, 255, .1);
-  --hero-c1: #FF7A45; --hero-c2: #FF8FB8; --hero-c3: #FFD166; --hero-c4: #B79CFF; --hero-c5: #7CE3C8; --hero-c6: #A59DAE;
-  --stack-shadow: 0 -10px 28px rgba(0, 0, 0, .45);
+
+/* =====================================================================================================
+   LIQUID GLASS (v81) — the app's one look, in Light and Dark. It replaces Coral Dusk and Arcade.
+   - Colours: cool mist (light) or midnight (dark), one electric-blue accent, soft pastel chart colours (tokens at the top of this file).
+   - A fixed colour mesh sits behind the page so the glass has something to refract.
+   - Everything that floats or holds a card is frosted glass: backdrop blur with a saturation boost, a 1px rim that catches light
+     (bright on the top-left, fading toward the bottom-right) and layered soft shadows.
+   - Strongest on the floating parts (dock, side menu, month switcher, sheets, Quick add, chat, dropdowns, toasts, buttons, Add);
+     cards are a little more solid so numbers stay easy to read.
+   - Where blur isn't supported, or the phone asks for reduced transparency, the tokens fall back to plain solid surfaces (end of this block).
+   ===================================================================================================== */
+:root {
+  --glass-bg: rgba(255, 255, 255, .62);                   /* dock, side menu, month switcher */
+  --glass-bg-strong: rgba(255, 255, 255, .90);            /* sheets, chat, dropdowns (they hold forms and text) */
+  --glass-card: rgba(255, 255, 255, .74);                 /* cards */
+  --glass-btn: rgba(255, 255, 255, .55);
+  --glass-border: rgba(255, 255, 255, .70);               /* the 1px rim that catches light */
+  --glass-edge: rgba(15, 20, 36, .09);                    /* hairline that keeps white-on-white glass visible */
+  --glass-hi: rgba(255, 255, 255, .98);                   /* specular highlight on the top-left edge */
+  --glass-lo: rgba(255, 255, 255, .24);                   /* the same rim fading toward the bottom-right */
+  --glass-spec: inset 1px 1px 0 var(--glass-hi), inset -1px -1px 0 var(--glass-lo);
+  --glass-shadow: 0 1px 2px rgba(15, 20, 36, .06), 0 8px 24px rgba(15, 20, 36, .10), 0 22px 44px -12px rgba(15, 20, 36, .16);
+  --glass-shadow-up: 0 -1px 2px rgba(15, 20, 36, .05), 0 -8px 28px rgba(15, 20, 36, .12), 0 -22px 44px -14px rgba(15, 20, 36, .14);
+  --glass-shadow-soft: 0 1px 2px rgba(15, 20, 36, .05), 0 8px 22px rgba(15, 20, 36, .08);
+  --glass-filter: blur(20px) saturate(180%);
+  --glass-filter-card: blur(16px) saturate(170%);
+  --glass-filter-soft: blur(10px) saturate(150%);
+  --glass-toast: rgba(15, 20, 36, .80);
+  --glass-toast-solid: #0F1424;
+  --glass-scrim: rgba(15, 20, 36, .30);
+  --stack-shadow: var(--glass-shadow-up);
+  --mesh: radial-gradient(52% 38% at 6% 4%, rgba(45, 85, 240, .22), transparent 70%),
+          radial-gradient(48% 40% at 100% 12%, rgba(169, 139, 255, .30), transparent 70%),
+          radial-gradient(60% 44% at 84% 100%, rgba(60, 207, 216, .22), transparent 72%),
+          radial-gradient(42% 36% at 0% 92%, rgba(255, 127, 163, .16), transparent 70%);
 }
-:root[data-look="arcade"] :is(h1, h2, h3, .hero .big, .stats .v, .tile .v, .stat-card b, .ring-mid b, .goal-top .pct, .loan-top .num) { font-family: var(--f-display); letter-spacing: 0; }
-:root[data-look="arcade"][data-preset="coral"] :is(.panel, .summary, .bill, .stat-card, .xfer-card, .smart, .attn, .hero-panel) { border: 0; border-radius: 0; box-shadow: none; clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px); }
-:root[data-look="arcade"][data-preset="coral"] .hero-panel { border-radius: 6px; }
-:root[data-look="arcade"][data-preset="coral"] :is(.primary, .tile-cfg .primary, .summary .hero .ghost[data-go-add]) { border-radius: 0; font-family: var(--f-display); font-weight: 600;
-  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
-:root[data-look="arcade"][data-preset="coral"] :is(.ghost, .chip, .monthnav, .seg, .modeseg, .seg button, .modeseg button, input, select, textarea) { border-radius: 4px; }
-:root[data-look="arcade"][data-preset="coral"] :is(.split, .split div, .cat .track) { border-radius: 0 !important; }
-:root[data-look="arcade"][data-preset="coral"] .tile { border-radius: 4px; }
-@media (max-width: 899px) { :root[data-look="arcade"][data-preset="coral"] #pg-home > :is(.attn, .panel), :root[data-look="arcade"][data-preset="coral"] #pg-home .grid2 > .panel { border-radius: 0; } }
-/* Arcade: the Dashboard HUD (js/arcade.js), cut-corner dock and plus */
-:root[data-look="arcade"] .arcade-hud { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; width: 100%; text-align: left; color: var(--ink); }
-:root[data-look="arcade"] .arcade-hud[hidden] { display: none; }
-:root[data-look="arcade"] .hero-ring, :root[data-look="arcade"] .ring-hint { display: none; }
-:root[data-look="arcade"][data-preset="coral"] .hero-panel .hero { justify-items: stretch; text-align: left; gap: 10px; }
-:root[data-look="arcade"][data-preset="coral"] .hero-panel .hero-acts { justify-content: flex-start; }
-:root[data-look="arcade"] .ar-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--sunk); padding: 12px 0; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
-:root[data-look="arcade"] .ar-strip > div { padding: 0 10px; min-width: 0; border-right: 1px solid var(--line); }
-:root[data-look="arcade"] .ar-strip > div:last-child { border-right: 0; }
-:root[data-look="arcade"] .ar-strip small { display: block; font-size: .78rem; color: var(--ink-3); }
-:root[data-look="arcade"] .ar-strip b { display: block; margin-top: 2px; font-family: var(--f-display); font-weight: 700; font-size: .98rem; white-space: nowrap; }
-:root[data-look="arcade"] .ar-strip .sp b { color: var(--c-spent); } :root[data-look="arcade"] .ar-strip .sv b { color: var(--c-saved); } :root[data-look="arcade"] .ar-strip .lf b { color: var(--c-left); } :root[data-look="arcade"] .ar-strip .lf.neg b { color: var(--neg); }
-:root[data-look="arcade"] .ar-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-:root[data-look="arcade"] .ar-title h2 { margin: 0; font-size: 1.4rem; }
-:root[data-look="arcade"] .ar-title span { font-family: var(--f-display); font-weight: 600; font-size: .9rem; color: var(--ink-3); }
-:root[data-look="arcade"] .ar-map svg { display: block; width: 100%; height: auto; }
-:root[data-look="arcade"] .ar-map .ax { stroke: var(--line); } :root[data-look="arcade"] .ar-map .b { fill: var(--c-spent); } :root[data-look="arcade"] .ar-map .z { fill: var(--ink-3); opacity: .6; } :root[data-look="arcade"] .ar-map .f { fill: var(--line); }
-:root[data-look="arcade"] .ar-map .al { stroke: var(--c-saved); stroke-width: 1; stroke-dasharray: 4 4; } :root[data-look="arcade"] .ar-map .td { stroke: var(--ink); stroke-width: 1.5; } :root[data-look="arcade"] .ar-map .tdm { fill: var(--ink); }
-:root[data-look="arcade"] .ar-map text { fill: var(--ink-3); font: 600 11px var(--f-display); }
-:root[data-look="arcade"] .ar-key { margin: -6px 0 0; font-size: .8rem; color: var(--ink-3); }
-:root[data-look="arcade"] .ar-left { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
-:root[data-look="arcade"] .ar-left small { display: block; font-size: .82rem; color: var(--ink-3); }
-:root[data-look="arcade"] .ar-left > div b { display: block; margin-top: 2px; font-family: var(--f-display); font-weight: 700; font-size: clamp(1.55rem, 8vw, 2.1rem); line-height: 1.1; color: var(--c-left); }
-:root[data-look="arcade"] .ar-left > div b.neg { color: var(--neg); }
-:root[data-look="arcade"] .ar-left > span { text-align: right; } :root[data-look="arcade"] .ar-left > span b { font-weight: 700; font-size: .9rem; display: block; }
-:root[data-look="arcade"] .ar-cats { display: grid; }
-:root[data-look="arcade"] .ar-cat { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; color: var(--ink); text-align: left; font: inherit; cursor: pointer; }
-:root[data-look="arcade"] .ar-n { display: grid; gap: 6px; font-weight: 600; font-size: .95rem; }
-:root[data-look="arcade"] .ar-cells { display: flex; gap: 3px; } :root[data-look="arcade"] .ar-cells i { width: 9px; height: 12px; background: var(--line); } :root[data-look="arcade"] .ar-cells i.on { background: var(--c-spent); } :root[data-look="arcade"] .ar-cells.over i.on { background: var(--neg); }
-:root[data-look="arcade"] .ar-v { text-align: right; } :root[data-look="arcade"] .ar-v b { display: block; font-family: var(--f-display); font-weight: 600; font-size: 1rem; } :root[data-look="arcade"] .ar-v small { display: block; font-size: .78rem; color: var(--ink-3); }
-:root[data-look="arcade"] .dk-isl { border-radius: 0; box-shadow: none; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
-:root[data-look="arcade"] .dk-tab.on { border-radius: 0; clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); }
-:root[data-look="arcade"] .dk:not([data-mode="stretch"]) .dk-tab .lbl { border-radius: 0; clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px); }
-:root[data-look="arcade"] .dk-ros { display: none; }
-:root[data-look="arcade"] .dk-plus { width: 58px; height: 58px; margin-left: -29px; bottom: calc(15px + env(safe-area-inset-bottom, 0px)); background: var(--dk-ros1); clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
-:root[data-look="arcade"] .ar-left > span b { white-space: nowrap; }
-:root[data-look="arcade"][data-preset="coral"] :is(.primary, .ghost, .chip, .seg button, .modeseg button) { border: 0; }
-:root[data-look="arcade"][data-preset="coral"] .ghost { background: var(--line); }
-:root[data-look="arcade"] :is(.ar-a, .ar-b) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-content: start; }
-@media (min-width: 900px) { :root[data-look="arcade"] .arcade-hud { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 36px; max-width: 1100px; align-items: start; } }
-:root[data-look="arcade"] .ar-map .b.cut { fill: var(--c-spent); stroke: var(--ink); stroke-width: 0; }
-/* Arcade polish (v72): the parts the browser draws, focus inside cut corners (an outline outside a clip-path is cut off), figures that line up, a cut-out frame around the + */
-:root[data-look="arcade"] { accent-color: var(--accent); caret-color: var(--accent); scrollbar-color: #3A3548 var(--bg); }
-:root[data-look="arcade"] ::selection { background: var(--accent); color: var(--accent-ink); }
-:root[data-look="arcade"] :is(.num, .ar-strip b, .ar-left b, .ar-v b, .ar-title span) { font-variant-numeric: tabular-nums; }
-:root[data-look="arcade"] :is(.ar-cat, .primary, .ghost, .chip, .modeseg button, .seg button, .dk-tab, .dk-plus):focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
-:root[data-look="arcade"] .ar-cat:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
-:root[data-look="arcade"] .ar-cat:active { background: color-mix(in srgb, var(--accent) 14%, transparent); }
-:root[data-look="arcade"] .dk-plus { width: 64px; height: 64px; margin-left: -32px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); border: 3px solid var(--bg); background-clip: padding-box; }
-:root[data-look="arcade"] .dk-pi { width: 24px; height: 24px; }
-:root[data-look="arcade"] .arcade-hud.tight .ar-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 10px; }
-:root[data-look="arcade"] .arcade-hud.tight .ar-strip > div:nth-child(2) { border-right: 0; }
-:root[data-look="arcade"] .arcade-hud.tight .ar-strip > div:nth-child(-n+2) { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-/* Arcade, one shape language everywhere (v72+): every surface, box, control and tag is a cut corner on a filled background (no outlines, no pills,
-   no plain rectangles). --cut is the corner size: 14 for surfaces, 10 for boxes, 8 for controls, 5 for small things. */
-:root[data-look="arcade"] :is(.sheet, .chat, .pick-pop, .toast, .goal, .loan, .xfer-bar, .loan-done, .loan-hist, details.fold, .fold-body,
-  .field input:not([type="checkbox"], [type="radio"], [type="range"]), .field select, .field textarea, input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), select, textarea,
-  .monthnav, .seg, .modeseg, .primary, .ghost, .chip, .banner, .banner button, .fab, .owner-tag, .badge, .icon-btn, .seg button, .modeseg button, .monthnav button, .qa-seg, .dp, .pick-opt) {
-  border-radius: 0; clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); }
-:root[data-look="arcade"] :is(.sheet, .chat, .pick-pop, .toast) { --cut: 14px; }
-:root[data-look="arcade"] .sheet { clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%, 0 14px); }
-:root[data-look="arcade"] :is(.goal, .loan, .xfer-bar, .loan-done, .loan-hist, details.fold, .fold-body, .banner) { --cut: 10px; }
-:root[data-look="arcade"] :is(.field input, .field select, .field textarea, input, select, textarea, .monthnav, .seg, .modeseg, .primary, .ghost, .chip, .banner button, .fab, .qa-seg, .dp, .pick-opt) { --cut: 8px; }
-:root[data-look="arcade"] :is(.owner-tag, .badge, .icon-btn, .seg button, .modeseg button, .monthnav button) { --cut: 5px; }
-:root[data-look="arcade"] :is(.goal, .loan, .loan-done, .loan-hist) { border: 0; background: var(--sunk); }
-:root[data-look="arcade"] :is(.field input, .field select, .field textarea, input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea, .monthnav, .chip, .owner-tag, .dp) { border: 0; background: var(--sunk); }
-:root[data-look="arcade"] :is(.field input, .field select, .field textarea, input, select, textarea):focus-visible, :root[data-look="arcade"] .pick-field.open > select { outline: 2px solid var(--accent); outline-offset: -2px; box-shadow: none; }
-:root[data-look="arcade"] .seg button[aria-pressed="true"], :root[data-look="arcade"] .modeseg button[aria-pressed="true"] { box-shadow: none; }
-:root[data-look="arcade"] .owner-tag { text-transform: none; letter-spacing: 0; font-size: .75rem; }
-:root[data-look="arcade"] .fab { background: var(--accent); }
-:root[data-look="arcade"] .primary:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
-:root[data-look="arcade"] :is(.set-index a, .fs-prev, .pcolors button, .dk-tab:not(.on)) { border-radius: 0; }
-:root[data-look="arcade"] :is(.set-index a, .fs-prev) { --cut: 8px; clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); }
-:root[data-look="arcade"] .pcolors button { --cut: 5px; clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); box-shadow: none; border: 0; }
-:root[data-look="arcade"] .pcolors button[aria-pressed="true"] { outline: 2px solid var(--ink); outline-offset: -3px; }
-:root[data-look="arcade"] .scanbig { --cut: 10px; border: 0; border-radius: 0; background: var(--sunk); clip-path: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut)); }
-/* ===== Arcade motion and highlights (v75): crisp and exact, never bouncy. Hard stops and stepped ticks instead of springs and glows;
-   highlights are flat orange with dark text on a cut corner; no soft shadows or blur. ===== */
-:root[data-look="arcade"] { -webkit-tap-highlight-color: rgba(255, 122, 69, .25); }
-:root[data-look="arcade"] .nav-blob { border-radius: 0; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
-:root[data-look="arcade"] .pick-opt[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
-:root[data-look="arcade"] :is(.primary, .ghost, .chip, .seg button, .modeseg button, .ar-cat):active { filter: brightness(.88); transform: translateY(1px); transition: none; }
-:root[data-look="arcade"] .mic.rec { animation: arBlink 1s steps(1) infinite; }
-@keyframes arBlink { 50% { opacity: .45; } }
-/* the coin drop: a square chip falls straight in, no pulse */
-:root[data-look="arcade"] .coin-pop { border-radius: 0; background: var(--sunk); box-shadow: none; clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
-:root[data-look="arcade"] .coin { border-radius: 0; box-shadow: none; background: var(--c-saved); clip-path: polygon(4px 0, 100% 0, 100% calc(100% - 4px), calc(100% - 4px) 100%, 0 100%, 0 4px); }
-:root[data-look="arcade"] .coin-ring { animation: none; }
-/* goal sparks: small squares that fly out in steps, no spinning */
-:root[data-look="arcade"] .confetti i { width: 8px; height: 8px; margin-left: -4px; border-radius: 0; --r: 0deg !important; animation-timing-function: steps(14, end); }
-/* the scan beam: a hard line, no glow */
-:root[data-look="arcade"] .scanviz-doc { border-radius: 0; background: var(--sunk); box-shadow: none; clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px); }
-:root[data-look="arcade"] .scanviz-doc i { border-radius: 0; background: var(--line); }
-:root[data-look="arcade"] .scanviz-tint { background: rgba(255, 122, 69, .14); }
-:root[data-look="arcade"] .scanviz-beam { border-radius: 0; box-shadow: none; height: 3px; animation-timing-function: steps(24, end); }
-@media (prefers-reduced-motion: no-preference) {
-  /* opening logo: pop in with steps, not an overshoot */
-  :root[data-look="arcade"] .sp-dot { animation: spPop .2s steps(3, end) .5s both; }
-  :root[data-look="arcade"] .sp-name { animation: spUp .25s steps(4, end) .6s both; }
-  /* the rolling number ticks digit by digit with hard edges */
-  :root[data-look="arcade"] .odo-col { animation-duration: .8s; animation-timing-function: steps(16, end); }
-  :root[data-look="arcade"] .odo-win { -webkit-mask-image: none; mask-image: none; }
-  /* Dashboard opening: the month map rises bar by bar, the category cells light up one by one */
-  :root[data-look="arcade"] .arcade-hud.intro .ar-map .b { transform-box: fill-box; transform-origin: bottom; animation: arRise .35s steps(6, end) both; animation-delay: calc(var(--d) * 14ms); }
-  :root[data-look="arcade"] .arcade-hud.intro .ar-cells i.on { animation: arLight .12s steps(1, end) both; animation-delay: calc(500ms + var(--n) * 45ms); }
-  :root[data-look="arcade"] .arcade-hud.intro .ar-strip b { animation: arLight .12s steps(1, end) both; animation-delay: 80ms; }
-  @keyframes arRise { from { transform: scaleY(0); } }
-  @keyframes arLight { from { opacity: 0; } }
+:root[data-theme="dark"] {
+  --glass-bg: rgba(30, 35, 53, .56);
+  --glass-bg-strong: rgba(22, 26, 42, .86);
+  --glass-card: rgba(24, 28, 44, .68);
+  --glass-btn: rgba(255, 255, 255, .08);
+  --glass-border: rgba(255, 255, 255, .13);
+  --glass-edge: rgba(255, 255, 255, .09);
+  --glass-hi: rgba(255, 255, 255, .26);
+  --glass-lo: rgba(255, 255, 255, .04);
+  --glass-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 10px 28px rgba(0, 0, 0, .42), 0 24px 48px -12px rgba(0, 0, 0, .55);
+  --glass-shadow-up: 0 -1px 2px rgba(0, 0, 0, .3), 0 -10px 30px rgba(0, 0, 0, .44), 0 -24px 48px -14px rgba(0, 0, 0, .52);
+  --glass-shadow-soft: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 22px rgba(0, 0, 0, .34);
+  --glass-toast: rgba(52, 58, 82, .80);
+  --glass-toast-solid: #343A52;
+  --glass-scrim: rgba(0, 0, 0, .50);
+  --mesh: radial-gradient(52% 38% at 6% 4%, rgba(79, 124, 255, .26), transparent 70%),
+          radial-gradient(48% 40% at 100% 12%, rgba(169, 139, 255, .20), transparent 70%),
+          radial-gradient(60% 44% at 84% 100%, rgba(60, 207, 216, .12), transparent 72%),
+          radial-gradient(42% 36% at 0% 92%, rgba(255, 127, 163, .09), transparent 70%);
 }
 
-/* Arcade fixes (v76): the Suggestions block sits inside the Needs attention card, so it must not be cut again (its first letter was clipped); Add / Scan get room below the categories */
-:root[data-look="arcade"][data-preset="coral"] .attn > :is(.bills-bar, .owes, .smart) { clip-path: none; }
-:root[data-look="arcade"][data-preset="coral"] .hero-panel .hero-acts { margin-top: 16px; }
-/* v76: the cards are lighter than the page so they read as cards, and a card riding over another shows a light top edge (a shadow would be cut off by the corner shape) */
-:root[data-look="arcade"][data-preset="coral"] #pg-home :is(.attn, .panel).stuck, :root[data-look="arcade"][data-preset="coral"] #pg-home .grid2 > .panel.stuck { box-shadow: inset 0 3px 0 rgba(255, 255, 255, .09); }
+/* 1. ambient backdrop: fixed behind everything, never takes a tap */
+body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: -1; pointer-events: none; background: var(--mesh); }
+:root[data-preset="coral"] body.pin-home { background: var(--bg); }   /* the pinned top is glass now, so the page behind it stays the mist */
+
+/* the Look choice is gone (one look); Arcade's old screen is never shown */
+.field:has(#lookSeg), .arcade-hud { display: none !important; }
+
+/* 2-4. cards: frosted, a little more solid than the floating parts so numbers stay crisp */
+:root[data-preset="coral"] :is(.panel, .summary, .bill, .stat-card, .xfer-card, .smart), :root[data-preset="coral"] .attn,
+:root[data-preset="coral"][data-theme="dark"] :is(.panel, .summary, .bill, .stat-card, .xfer-card, .smart), :root[data-preset="coral"][data-theme="dark"] .attn {
+  background: var(--glass-card); -webkit-backdrop-filter: var(--glass-filter-card); backdrop-filter: var(--glass-filter-card);
+  border: 0; box-shadow: var(--glass-spec), 0 0 0 1px var(--glass-edge), var(--glass-shadow-soft); }
+:root[data-preset="coral"] .attn > :is(.bills-bar, .owes, .smart), :root[data-preset="coral"] .attn .bill { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; box-shadow: none; }
+@media (max-width: 899.98px) {
+  :root[data-preset="coral"] #pg-home :is(.attn, .panel).stuck, :root[data-preset="coral"] #pg-home .grid2 > .panel.stuck { box-shadow: var(--glass-spec), var(--glass-shadow-up); }
+}
+:root[data-preset="coral"] .tile { background: color-mix(in srgb, var(--sunk) 62%, transparent); box-shadow: inset 0 0 0 1px var(--glass-edge); }
+:root[data-preset="coral"] .month-panel :is(.hero-stats > div, .hero-facts > .tile.tile) { background: none; box-shadow: none; }
+/* the top of the Dashboard: bare on phones (pinned, the cards glide over it), a glass card on wide screens */
+@media (min-width: 900px) {
+  :root[data-preset="coral"] .hero-panel { background: var(--hero); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); border: 0; box-shadow: var(--glass-spec), 0 0 0 1px var(--glass-edge), var(--glass-shadow); }
+}
+
+/* floating chrome: the strongest glass */
+.dk-isl { background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-spec), 0 0 0 1px var(--glass-edge), var(--glass-shadow); }
+.dk-sat button { background: var(--glass-bg-strong); box-shadow: var(--glass-spec), 0 0 0 1px var(--glass-edge), var(--glass-shadow); }
+.dk-sat button.hot { background: var(--accent); }
+.dk-sat button span { background: var(--glass-bg-strong); box-shadow: var(--glass-spec), var(--glass-shadow-soft); }
+.nav { background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); border-color: var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow-up); }
+@media (min-width: 900px) { .nav { box-shadow: inset -1px 0 0 var(--glass-lo), inset 1px 0 0 var(--glass-hi), 10px 0 32px -12px rgba(15, 20, 36, .16); } }
+.monthnav, :root[data-preset="coral"] body.pin-home .monthnav { background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-filter-soft); backdrop-filter: var(--glass-filter-soft); border-color: var(--glass-border); box-shadow: var(--glass-spec), 0 0 0 1px var(--glass-edge), var(--glass-shadow-soft); }
+.fab { box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .38), inset -1px -1px 0 rgba(255, 255, 255, .08), var(--glass-shadow); }
+
+/* sheets, Quick add and chat (forms and text, so fairly solid), the dimmed backdrops, dropdowns, toasts */
+.sheet-wrap { background: var(--glass-scrim); }   /* no blur of its own: a blur on it would stop the sheet from blurring the page */
+.sheet, .qa-sheet, .chat { background: var(--glass-bg-strong); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); border-color: var(--glass-border); box-shadow: var(--glass-spec), var(--glass-shadow-up); }
+@media (min-width: 760px) { .sheet { box-shadow: var(--glass-spec), var(--glass-shadow); } }
+.chat { box-shadow: var(--glass-spec), var(--glass-shadow); }
+.qa-scrim { background: var(--glass-scrim); -webkit-backdrop-filter: var(--glass-filter-soft); backdrop-filter: var(--glass-filter-soft); }
+.pick-pop, :root[data-theme="dark"] .pick-pop { --pk-glass: var(--glass-bg-strong); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); border-color: var(--glass-border); box-shadow: var(--glass-spec), var(--glass-shadow); }
+.toast { background: var(--glass-toast); color: #F2F5FC; -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .22), inset -1px -1px 0 rgba(255, 255, 255, .05), var(--glass-shadow); }
+.toast-act { color: #F2F5FC; }
+
+/* buttons: translucent with a light-catching rim; the solid ones keep their colour (text on them must stay readable) */
+.ghost { background: var(--glass-btn); box-shadow: var(--glass-spec), 0 0 0 1px var(--glass-edge); }
+.primary { background-image: linear-gradient(180deg, rgba(255, 255, 255, .20), rgba(255, 255, 255, 0) 55%);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .40), inset -1px -1px 0 rgba(255, 255, 255, .08), 0 8px 20px color-mix(in srgb, var(--accent) 30%, transparent); }
+:root[data-preset="coral"] .hero-panel .ghost { box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .34), inset -1px -1px 0 rgba(255, 255, 255, .06), 0 0 0 1px var(--glass-edge); -webkit-backdrop-filter: var(--glass-filter-soft); backdrop-filter: var(--glass-filter-soft); }
+:root[data-preset="coral"] .hero-panel .ghost[data-go-add] { background-image: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 55%); box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .42), inset -1px -1px 0 rgba(255, 255, 255, .08), 0 8px 20px color-mix(in srgb, var(--coral) 32%, transparent); }
+.summary .hero .ghost, .msg .ghost { box-shadow: none; }
+.seg button[aria-pressed="true"], .modeseg button[aria-pressed="true"] { box-shadow: var(--glass-spec), 0 2px 6px rgba(15, 20, 36, .10); }
+
+/* fallback 1: this browser can't blur what's behind (older Android WebView): plain solid surfaces, same shapes */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root:root:root { --glass-bg: var(--surface); --glass-bg-strong: var(--surface); --glass-card: var(--surface); --glass-btn: var(--sunk); --hero: var(--surface);
+    --glass-toast: var(--glass-toast-solid); --glass-filter: none; --glass-filter-card: none; --glass-filter-soft: none; --glass-scrim: rgba(0, 0, 0, .45); }
+}
+/* fallback 2: the phone asks for less transparency (Android 15+, iOS, desktop settings): same plain surfaces, no mesh */
+@media (prefers-reduced-transparency: reduce) {
+  :root:root:root { --glass-bg: var(--surface); --glass-bg-strong: var(--surface); --glass-card: var(--surface); --glass-btn: var(--sunk); --hero: var(--surface);
+    --glass-toast: var(--glass-toast-solid); --glass-filter: none; --glass-filter-card: none; --glass-filter-soft: none; --glass-scrim: rgba(0, 0, 0, .45); }
+  body::before { display: none; }
+}
