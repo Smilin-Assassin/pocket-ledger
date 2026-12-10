@@ -30,11 +30,11 @@ const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebK
   // the calm card and the coral + (after the opening and the rolling number have finished)
   await p.waitForFunction(() => !document.querySelector(".odo, #splash"), null, { timeout: 5000 });
   const look = await p.evaluate(() => { const cs = s => getComputedStyle(document.querySelector(s));
-    return { heroTone: getComputedStyle(document.documentElement).getPropertyValue("--hero").trim().toLowerCase(), big: cs("#leftBig").color, add: cs('.hero-panel [data-go-add]').backgroundColor, plus: cs("#dkPlus .p1").fill, bubble: cs("#dock .dk-tab.on").backgroundColor }; });
+    return { heroTone: getComputedStyle(document.documentElement).getPropertyValue("--hero").trim().toLowerCase(), big: cs("#leftBig").color, add: cs('.hero-panel [data-go-add]').backgroundColor, plus: getComputedStyle(document.querySelector("#dkPlus"), "::before").backgroundColor, bubble: cs("#dock .dk-tab.on").backgroundColor }; });
   check(/^rgba\(255, 255, 255, \.55\)$/.test(look.heroTone), "the top of the Dashboard is a frosted-glass layer", look.heroTone);
   check(look.big === "rgb(15, 20, 36)", "the amount is dark navy ink on the glass", look.big);
-  check(look.add === "rgb(45, 85, 240)" && look.plus === "rgb(45, 85, 240)", "Add and the + disc are the electric blue", look);
-  check(look.bubble === "rgb(45, 85, 240)", "the current tab is a blue chip", look.bubble);
+  check(look.add === "rgba(110, 145, 255, 0.35)" && look.plus === "rgba(110, 145, 255, 0.35)", "Add and the + disc are tinted crystal pills", look);
+  check(look.bubble === "rgba(110, 145, 255, 0.35)", "the current tab is a crystal chip", look.bubble);
   const geo = await p.evaluate(() => { const i = [...document.querySelectorAll("#dock .dk-isl")].map(e => e.getBoundingClientRect()), b = document.getElementById("dkPlus").getBoundingClientRect(); return { iR: i[0].right, jL: i[1].left, bL: b.left, bR: b.right, mid: Math.abs((b.left + b.right) / 2 - innerWidth / 2) }; });
   check(geo.bL >= geo.iR - 2 && geo.bR <= geo.jL + 2 && geo.mid < 2, "the + sits in the middle, between the two islands", geo);
   // the spending ring shows on phones too, in the icon's colours
@@ -56,8 +56,8 @@ const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebK
   check(await attr("data-theme") === "dark", "the phone's own setting doesn't change it");
   await reopen();
   check(await attr("data-theme") === "dark", "Dark stays after reopening");
-  const dark = await p.evaluate(() => { const cs = s => getComputedStyle(document.querySelector(s)); return { card: cs("#pg-home .panel").backgroundColor, plus: cs("#dkPlus .p1").fill }; });
-  check(dark.card === "rgba(24, 28, 44, 0.68)" && dark.plus === "rgb(141, 171, 255)", "dark cards are frosted midnight glass, the + in soft blue", dark);
+  const dark = await p.evaluate(() => { const cs = s => getComputedStyle(document.querySelector(s)); return { card: cs("#pg-home .panel").backgroundColor, plus: getComputedStyle(document.querySelector("#dkPlus"), "::before").backgroundColor }; });
+  check(dark.card === "rgba(255, 255, 255, 0.06)" && dark.plus === "rgba(110, 145, 255, 0.35)", "dark cards are nearly clear glass, the + a crystal pill", dark);
   await T.nav("settings/look"); await p.click('#modeSeg [data-mode="light"]'); await p.waitForTimeout(800);
   check(await attr("data-theme") === "light" && !(await p.evaluate(() => localStorage.getItem("pl-mode"))), "back to Light");
 

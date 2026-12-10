@@ -25,8 +25,8 @@ E(prev, 12, 40, "Transport", "Taxi", { maybeDup: "e4" });              // possib
   check(s.mode === "stretch" && s.per.join() === "2,2" && s.mid < 2 && s.lblInside && s.tab > 80, "390px phone: 2 + 2 tabs, the + disc dead centre, Dashboard stretches to show its name", s);
   await p.click("#dock [data-p=entries]"); await p.waitForTimeout(700); s = await shape();
   check(s.lblInside && /entries/.test(p.url()), "tapping Entries stretches Entries", s);
-  const fill = await p.evaluate(() => getComputedStyle(document.querySelector("#dkPlus .p1")).fill + "|" + document.querySelectorAll("#dkPlus circle").length + "|" + document.querySelectorAll("#dkPlus rect").length);
-  check(fill === "rgb(45, 85, 240)|1|0", "the + is a plain blue disc", fill);
+  const fill = await p.evaluate(() => getComputedStyle(document.querySelector("#dkPlus"), "::before").backgroundColor + "|" + document.querySelectorAll("#dkPlus circle").length + "|" + document.querySelectorAll("#dkPlus rect").length);
+  check(fill === "rgba(110, 145, 255, 0.35)|1|0", "the + is a single round crystal pill", fill);
   await T.end();
   T = await start({ seed, users: { "tom@x.com": "secret12" }, context: { viewport: { width: 360, height: 800 } } }); p = T.p;
   await T.login("tom@x.com", "#home"); await p.waitForTimeout(1500); s = await shape();

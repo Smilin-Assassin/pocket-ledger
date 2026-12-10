@@ -1204,49 +1204,55 @@ h1, h2, h3, .hero .big, .fold-t b, .goal-top .pct, .loan-top .num { font-weight:
    - Where blur isn't supported, or the phone asks for reduced transparency, the tokens fall back to plain solid surfaces (end of this block).
    ===================================================================================================== */
 :root {
-  --glass-bg: rgba(255, 255, 255, .62);                   /* dock, side menu, month switcher */
-  --glass-bg-strong: rgba(255, 255, 255, .90);            /* sheets, chat, dropdowns (they hold forms and text) */
-  --glass-card: rgba(255, 255, 255, .74);                 /* cards */
-  --glass-btn: rgba(255, 255, 255, .55);
-  --glass-border: rgba(255, 255, 255, .70);               /* the 1px rim that catches light */
+  --glass-bg: rgba(255, 255, 255, .45);                   /* dock, side menu, month switcher */
+  --glass-bg-strong: rgba(255, 255, 255, .86);            /* sheets, chat, dropdowns (they hold forms and text) */
+  --glass-card: rgba(255, 255, 255, .45);                 /* cards */
+  --glass-btn: rgba(255, 255, 255, .40);
+  --glass-border: rgba(255, 255, 255, .80);               /* the 1px rim that catches light */
   --glass-edge: rgba(15, 20, 36, .09);                    /* hairline that keeps white-on-white glass visible */
   --glass-hi: rgba(255, 255, 255, .98);                   /* specular highlight on the top-left edge */
   --glass-lo: rgba(255, 255, 255, .24);                   /* the same rim fading toward the bottom-right */
-  --glass-spec: inset 1px 1px 0 var(--glass-hi), inset -1px -1px 0 var(--glass-lo);
+  --glass-spec: inset 0 1px 1.5px rgba(255, 255, 255, .85), inset 1px 0 0 rgba(255, 255, 255, .35), inset 0 -1px 1px rgba(0, 0, 0, .2);   /* curved, polished edge: sharp top-left highlight, soft bottom-right shade */
   --glass-shadow: 0 1px 2px rgba(15, 20, 36, .06), 0 8px 24px rgba(15, 20, 36, .10), 0 22px 44px -12px rgba(15, 20, 36, .16);
   --glass-shadow-up: 0 -1px 2px rgba(15, 20, 36, .05), 0 -8px 28px rgba(15, 20, 36, .12), 0 -22px 44px -14px rgba(15, 20, 36, .14);
   --glass-shadow-soft: 0 1px 2px rgba(15, 20, 36, .05), 0 8px 22px rgba(15, 20, 36, .08);
-  --glass-filter: blur(20px) saturate(180%);
-  --glass-filter-card: blur(16px) saturate(170%);
-  --glass-filter-soft: blur(10px) saturate(150%);
+  --glass-filter: blur(24px) saturate(190%);
+  --glass-filter-card: blur(24px) saturate(190%);
+  --glass-filter-soft: blur(24px) saturate(190%);
+  /* tinted translucent crystal pills: + Add, the active dock item, the centre +, primary buttons */
+  --pill-bg: rgba(110, 145, 255, .35); --pill-ink: #14246E;
+  --pill-rim: inset 0 1px 1.5px rgba(255, 255, 255, .95), inset 0 -1px 1px rgba(0, 0, 0, .2), inset 0 0 14px rgba(255, 255, 255, .34), 0 0 0 1px rgba(255, 255, 255, .70), 0 4px 12px rgba(15, 20, 36, .12);
   --glass-toast: rgba(15, 20, 36, .80);
   --glass-toast-solid: #0F1424;
   --glass-scrim: rgba(15, 20, 36, .30);
   --stack-shadow: var(--glass-shadow-up);
-  --mesh: radial-gradient(52% 38% at 6% 4%, rgba(45, 85, 240, .22), transparent 70%),
-          radial-gradient(48% 40% at 100% 12%, rgba(169, 139, 255, .30), transparent 70%),
-          radial-gradient(60% 44% at 84% 100%, rgba(60, 207, 216, .22), transparent 72%),
-          radial-gradient(42% 36% at 0% 92%, rgba(255, 127, 163, .16), transparent 70%);
+  --mesh: radial-gradient(62% 46% at 4% 2%, rgba(56, 189, 248, .42), transparent 70%),
+          radial-gradient(54% 44% at 100% 14%, rgba(167, 139, 250, .40), transparent 70%),
+          radial-gradient(64% 48% at 82% 100%, rgba(255, 228, 196, .85), transparent 72%),
+          radial-gradient(46% 38% at 0% 90%, rgba(147, 197, 253, .38), transparent 70%);
 }
 :root[data-theme="dark"] {
-  --glass-bg: rgba(30, 35, 53, .56);
-  --glass-bg-strong: rgba(22, 26, 42, .86);
-  --glass-card: rgba(24, 28, 44, .68);
+  --glass-bg: rgba(255, 255, 255, .06);
+  --glass-bg-strong: rgba(22, 26, 42, .82);
+  --glass-card: rgba(255, 255, 255, .06);
   --glass-btn: rgba(255, 255, 255, .08);
-  --glass-border: rgba(255, 255, 255, .13);
+  --glass-border: rgba(255, 255, 255, .14);
   --glass-edge: rgba(255, 255, 255, .09);
   --glass-hi: rgba(255, 255, 255, .26);
   --glass-lo: rgba(255, 255, 255, .04);
+  --glass-spec: inset 0 1px 1px rgba(255, 255, 255, .35), inset 1px 0 0 rgba(255, 255, 255, .12), inset 0 -1px 1px rgba(0, 0, 0, .2);
+  --pill-bg: rgba(110, 145, 255, .35); --pill-ink: #F2F5FC;
+  --pill-rim: inset 0 1px 1px rgba(255, 255, 255, .55), inset 0 -1px 1px rgba(0, 0, 0, .25), inset 0 0 14px rgba(140, 170, 255, .30), 0 0 0 1px rgba(255, 255, 255, .32), 0 4px 12px rgba(0, 0, 0, .35);
   --glass-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 10px 28px rgba(0, 0, 0, .42), 0 24px 48px -12px rgba(0, 0, 0, .55);
   --glass-shadow-up: 0 -1px 2px rgba(0, 0, 0, .3), 0 -10px 30px rgba(0, 0, 0, .44), 0 -24px 48px -14px rgba(0, 0, 0, .52);
   --glass-shadow-soft: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 22px rgba(0, 0, 0, .34);
   --glass-toast: rgba(52, 58, 82, .80);
   --glass-toast-solid: #343A52;
   --glass-scrim: rgba(0, 0, 0, .50);
-  --mesh: radial-gradient(52% 38% at 6% 4%, rgba(79, 124, 255, .26), transparent 70%),
-          radial-gradient(48% 40% at 100% 12%, rgba(169, 139, 255, .20), transparent 70%),
-          radial-gradient(60% 44% at 84% 100%, rgba(60, 207, 216, .12), transparent 72%),
-          radial-gradient(42% 36% at 0% 92%, rgba(255, 127, 163, .09), transparent 70%);
+  --mesh: radial-gradient(62% 46% at 4% 2%, rgba(67, 56, 202, .62), transparent 70%),
+          radial-gradient(54% 44% at 100% 14%, rgba(139, 92, 246, .46), transparent 70%),
+          radial-gradient(64% 48% at 82% 100%, rgba(34, 211, 238, .34), transparent 72%),
+          radial-gradient(46% 38% at 0% 90%, rgba(79, 70, 229, .40), transparent 70%);
 }
 
 /* Light glass (v83, Settings › Appearance › Glass): the same look, calmer. Less blur and shine, a fainter mesh and more solid
@@ -1254,6 +1260,8 @@ h1, h2, h3, .hero .big, .fold-t b, .goal-top .pct, .loan-top .num { font-weight:
 :root[data-glass="light"]:not([data-theme="dark"]) {
   --glass-bg: rgba(255, 255, 255, .82); --glass-bg-strong: rgba(255, 255, 255, .96); --glass-card: rgba(255, 255, 255, .90); --glass-btn: rgba(255, 255, 255, .78);
   --glass-border: rgba(255, 255, 255, .85); --glass-edge: rgba(15, 20, 36, .08); --glass-hi: rgba(255, 255, 255, .70); --glass-lo: rgba(255, 255, 255, .10);
+  --glass-spec: inset 0 1px 1px rgba(255, 255, 255, .70), inset 0 -1px 1px rgba(0, 0, 0, .08);
+  --pill-bg: rgba(110, 145, 255, .62); --pill-rim: inset 0 1px 1px rgba(255, 255, 255, .80), inset 0 -1px 1px rgba(0, 0, 0, .12), 0 0 0 1px rgba(255, 255, 255, .55), 0 3px 8px rgba(15, 20, 36, .12);
   --glass-shadow: 0 1px 2px rgba(15, 20, 36, .05), 0 6px 18px rgba(15, 20, 36, .07);
   --glass-shadow-up: 0 -1px 2px rgba(15, 20, 36, .04), 0 -6px 20px rgba(15, 20, 36, .08);
   --glass-shadow-soft: 0 1px 2px rgba(15, 20, 36, .04), 0 4px 12px rgba(15, 20, 36, .06);
@@ -1265,6 +1273,8 @@ h1, h2, h3, .hero .big, .fold-t b, .goal-top .pct, .loan-top .num { font-weight:
 :root[data-glass="light"][data-theme="dark"] {
   --glass-bg: rgba(30, 35, 53, .80); --glass-bg-strong: rgba(22, 26, 42, .95); --glass-card: rgba(24, 28, 44, .88); --glass-btn: rgba(255, 255, 255, .10);
   --glass-border: rgba(255, 255, 255, .10); --glass-edge: rgba(255, 255, 255, .08); --glass-hi: rgba(255, 255, 255, .16); --glass-lo: rgba(255, 255, 255, .03);
+  --glass-spec: inset 0 1px 1px rgba(255, 255, 255, .18), inset 0 -1px 1px rgba(0, 0, 0, .2);
+  --pill-bg: rgba(110, 145, 255, .58); --pill-rim: inset 0 1px 1px rgba(255, 255, 255, .35), inset 0 -1px 1px rgba(0, 0, 0, .25), 0 0 0 1px rgba(255, 255, 255, .24), 0 3px 8px rgba(0, 0, 0, .32);
   --glass-shadow: 0 1px 2px rgba(0, 0, 0, .30), 0 6px 18px rgba(0, 0, 0, .34);
   --glass-shadow-up: 0 -1px 2px rgba(0, 0, 0, .26), 0 -6px 20px rgba(0, 0, 0, .34);
   --glass-shadow-soft: 0 1px 2px rgba(0, 0, 0, .26), 0 4px 12px rgba(0, 0, 0, .28);
@@ -1320,21 +1330,32 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; bottom: 
 
 /* buttons: translucent with a light-catching rim; the solid ones keep their colour (text on them must stay readable) */
 .ghost { background: var(--glass-btn); box-shadow: var(--glass-spec), 0 0 0 1px var(--glass-edge); }
-.primary { background-image: linear-gradient(180deg, rgba(255, 255, 255, .20), rgba(255, 255, 255, 0) 55%);
-  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .40), inset -1px -1px 0 rgba(255, 255, 255, .08), 0 2px 6px rgba(15, 20, 36, .16); }
-:root[data-preset="coral"] .hero-panel .ghost { box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .34), inset -1px -1px 0 rgba(255, 255, 255, .06), 0 0 0 1px var(--glass-edge); -webkit-backdrop-filter: var(--glass-filter-soft); backdrop-filter: var(--glass-filter-soft); }
-:root[data-preset="coral"] .hero-panel .ghost[data-go-add] { background-image: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 55%); box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .42), inset -1px -1px 0 rgba(255, 255, 255, .08), 0 2px 6px rgba(15, 20, 36, .16); }
+.primary { background: var(--pill-bg); color: var(--pill-ink); -webkit-backdrop-filter: var(--glass-filter-soft); backdrop-filter: var(--glass-filter-soft); box-shadow: var(--pill-rim); }
+.primary:hover { filter: none; background: color-mix(in srgb, var(--pill-bg) 82%, #fff); }
+:root[data-preset="coral"] .hero-panel .ghost { box-shadow: var(--glass-spec), 0 0 0 1px var(--glass-edge); -webkit-backdrop-filter: var(--glass-filter-soft); backdrop-filter: var(--glass-filter-soft); }
+:root[data-preset="coral"] .hero-panel .ghost[data-go-add] { background: var(--pill-bg); color: var(--pill-ink); box-shadow: var(--pill-rim); }
+/* the active dock item and the centre +: the same crystal pill */
+@media (max-width: 899.98px) {
+  .dk .dk-tab.on { background: var(--pill-bg); color: var(--pill-ink); -webkit-backdrop-filter: var(--glass-filter-soft); backdrop-filter: var(--glass-filter-soft); box-shadow: var(--pill-rim); }
+  .dk-plus { color: var(--pill-ink); }
+  .dk-plus::before { content: ""; position: absolute; left: 5px; top: 5px; width: 62px; height: 62px; border-radius: 50%; background: var(--pill-bg); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--pill-rim); transition: scale .4s var(--spring-ease, ease); }
+  .dk-plus.down::before { scale: .92; transition-duration: .12s; }
+  .dk-plus .dk-ros { filter: none; }
+  .dk-plus .dk-ros .p1 { fill: transparent; }
+}
 .summary .hero .ghost, .msg .ghost { box-shadow: none; }
 .seg button[aria-pressed="true"], .modeseg button[aria-pressed="true"] { box-shadow: var(--glass-spec), 0 2px 6px rgba(15, 20, 36, .10); }
 
 /* fallback 1: this browser can't blur what's behind (older Android WebView): plain solid surfaces, same shapes */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root:root:root { --glass-bg: var(--surface); --glass-bg-strong: var(--surface); --glass-card: var(--surface); --glass-btn: var(--sunk); --hero: var(--surface);
-    --glass-toast: var(--glass-toast-solid); --glass-filter: none; --glass-filter-card: none; --glass-filter-soft: none; --glass-scrim: rgba(0, 0, 0, .45); }
+    --glass-toast: var(--glass-toast-solid); --glass-filter: none; --glass-filter-card: none; --glass-filter-soft: none; --glass-scrim: rgba(0, 0, 0, .45);
+    --pill-bg: var(--accent); --pill-ink: var(--accent-ink); --pill-rim: 0 0 0 0 transparent; --glass-spec: 0 0 0 0 transparent; }
 }
 /* fallback 2: the phone asks for less transparency (Android 15+, iOS, desktop settings): same plain surfaces, no mesh */
 @media (prefers-reduced-transparency: reduce) {
   :root:root:root { --glass-bg: var(--surface); --glass-bg-strong: var(--surface); --glass-card: var(--surface); --glass-btn: var(--sunk); --hero: var(--surface);
-    --glass-toast: var(--glass-toast-solid); --glass-filter: none; --glass-filter-card: none; --glass-filter-soft: none; --glass-scrim: rgba(0, 0, 0, .45); }
+    --glass-toast: var(--glass-toast-solid); --glass-filter: none; --glass-filter-card: none; --glass-filter-soft: none; --glass-scrim: rgba(0, 0, 0, .45);
+    --pill-bg: var(--accent); --pill-ink: var(--accent-ink); --pill-rim: 0 0 0 0 transparent; --glass-spec: 0 0 0 0 transparent; }
   body::before { display: none; }
 }

@@ -22,13 +22,13 @@ const { start, loadState, URL0 } = require("./lib");
   const mesh = await p.evaluate(() => { const b = getComputedStyle(document.body, "::before"); return { pos: b.position, bg: b.backgroundImage.slice(0, 15), pe: b.pointerEvents }; });
   check(mesh.pos === "fixed" && /radial-gradient/.test(mesh.bg) && mesh.pe === "none", "a fixed colour mesh sits behind the page and never takes a tap", mesh);
   const dock = await cs(".dk-isl", "backdropFilter");
-  check(/blur\(20px\)/.test(dock) && /saturate\(1\.8\)/.test(dock), "the dock is frosted glass (blur 20px, saturation 180%)", dock);
+  check(/blur\(24px\)/.test(dock) && /saturate\(1\.9\)/.test(dock), "the dock is frosted glass (blur 24px, saturation 190%)", dock);
   const card = await p.evaluate(() => { const c = getComputedStyle(document.querySelector("#pg-home .panel")); return { bg: c.backgroundColor, bf: c.backdropFilter }; });
-  check(card.bg === "rgba(255, 255, 255, 0.74)" && /blur/.test(card.bf), "Dashboard cards are frosted glass", card);
+  check(card.bg === "rgba(255, 255, 255, 0.45)" && /blur\(24px\)/.test(card.bf), "Dashboard cards are see-through frosted glass", card);
   check(/blur/.test(await cs(".monthnav", "backdropFilter")), "the month switcher is glass");
   check(/inset/.test(await cs(".dk-isl", "boxShadow")) && /inset/.test(await cs(".monthnav", "boxShadow")), "glass has the light-catching inset rim and layered shadows");
   const addBg = await cs('.hero-panel [data-go-add]', "backgroundColor");
-  check(addBg === "rgb(45, 85, 240)", "Add keeps a solid colour so its text stays readable", addBg);
+  check(addBg === "rgba(110, 145, 255, 0.35)", "Add is a tinted crystal pill", addBg);
 
   // no glow: the buttons carry no coloured halo (only a small neutral shadow)
   const halo = await p.evaluate(() => [".hero-panel [data-go-add]", ".primary"].map(q => { const e = document.querySelector(q); return e ? getComputedStyle(e).boxShadow : ""; }).join(" | "));
@@ -51,7 +51,7 @@ const { start, loadState, URL0 } = require("./lib");
   const bgDark = await p.evaluate(() => getComputedStyle(document.body).backgroundColor);
   check(await attr("data-theme") === "dark" && bgDark === "rgb(9, 11, 18)", "Dark: midnight page", bgDark);
   const cardD = await p.evaluate(() => getComputedStyle(document.querySelector("#pg-home .panel")).backgroundColor);
-  check(cardD === "rgba(24, 28, 44, 0.68)", "Dark cards are frosted midnight glass", cardD);
+  check(cardD === "rgba(255, 255, 255, 0.06)", "Dark cards are nearly clear glass", cardD);
 
   // the fallbacks are in the stylesheet (blur not supported, and the phone asks for reduced transparency)
   const css = fs.readFileSync(path.join(__dirname, "..", "css", "app.css"), "utf8");
