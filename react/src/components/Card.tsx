@@ -6,9 +6,10 @@ import type { GlassOptics } from '@/components/liquid-glass/glass-layer'
 // bevel that bends the line grid behind it, a split of colour at the rim and a white edge shine.
 // Checked at a phone's pixel density (2.75x), where thin or blurred glass washes the grid out.
 const OPTICS: GlassOptics = {
-  bendMode: 'bezel', bendDepth: 0.8, refraction: 3, dispersion: 0, rimShine: 1.2, light: 1, zoom: 1,
-  saturation: 1, clearBlur: 0, clearBlurEdge: 0, inner: 0, fresnel: 0.7, reflection: 0.8, caustic: 0, shadow: 0.8,
+  bendMode: 'bezel', bendDepth: 1, refraction: 3.5, dispersion: 0, rimShine: 1.2, light: 0.7, zoom: 1.04,
+  saturation: 1, clearBlur: 0, clearBlurEdge: 0, inner: 0, fresnel: 0.25, reflection: 0.1, caustic: 0, shadow: 0.8,
+  borderColor: '#000000', borderAlpha: 0.1, borderWidth: 1,
 }
 export function Card(props: ComponentProps<typeof GlassCard>) {
-  return <GlassCard tint={0.12} blur={0} {...props} optics={{ ...OPTICS, ...props.optics }} />
+  return <GlassCard tint={0.04} blur={0} {...props} optics={{ ...OPTICS, ...props.optics }} />
 }
