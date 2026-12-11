@@ -2,29 +2,29 @@
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
 :root {
-  --bg: #FBF6EC; --ink: #2A1D08; --ink-2: #54442A; --ink-3: #6E5C3E; --line: #E8DCC3;
-  --accent: #A8610A; --accent-ink: #FFFFFF; --hl: #FCE9BE; --hl-ink: #4A2E00;
+  --bg: #FFFFFF; --ink: #0A0A0A; --ink-2: #404040; --ink-3: #6B6B6B; --line: #E3E3E3;
+  --accent: #0A0A0A; --accent-ink: #FFFFFF; --hl: #EFEFEF; --hl-ink: #0A0A0A;
   --c1: #E7A23C; --c2: #F3CE5C; --c3: #3CB5A0; --c4: #E26D4F; --c5: #E58AA0; --c6: #C9BEA6;
-  --mesh: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .15  0 0 0 .09 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
   --card: rgba(255,255,255,.55);
 }
 :root[data-theme='dark'] {
-  --bg: #0D0A06; --ink: #FBF3E2; --ink-2: #D8CBB0; --ink-3: #B3A583; --line: #3A2E1C;
-  --accent: #F5B94A; --accent-ink: #2B1A00; --hl: #4D3612; --hl-ink: #FFE9BD;
+  --bg: #000000; --ink: #F5F5F5; --ink-2: #CFCFCF; --ink-3: #9A9A9A; --line: #2A2A2A;
+  --accent: #F5F5F5; --accent-ink: #000000; --hl: #1F1F1F; --hl-ink: #F5F5F5;
   --c1: #F2B24A; --c2: #F7D56E; --c3: #4FD1B2; --c4: #F08A6A; --c5: #F2A0B4; --c6: #8A7E66;
-  --mesh: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .28  0 0 0 0 .15  0 0 0 .09 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>");
   --card: rgba(255,255,255,.06);
 }
 html { background: var(--bg); }
 body { margin: 0; color: var(--ink); font-family: 'Nunito', ui-rounded, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
 
-#toast { position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%); z-index: 50; padding: 10px 16px; border-radius: 999px; background: rgba(70,54,30,.88); color: #FBF3E2; font-size: 14px; }
+#toast { position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%); z-index: 50; padding: 10px 16px; border-radius: 999px; background: rgba(20,20,20,.9); color: #FFFFFF; font-size: 14px; }
 #toast[hidden] { display: none; }
 .num { font-variant-numeric: tabular-nums; }
 
-/* The page behind the glass: a fine line grid as a real element, so the glass can see it and bend it. */
+/* The page behind the glass: a real element (not ::before) so the glass can see it and bend it.
+   Two wallpapers, chosen in the header: graph-paper lines (default) or jotter-book dots. */
 .pl-backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; background-color: var(--bg);
   background-image: linear-gradient(to right, var(--grid) 1.5px, transparent 1.5px), linear-gradient(to bottom, var(--grid) 1.5px, transparent 1.5px);
   background-size: 28px 28px; }
-:root { --grid: rgba(120, 84, 24, .18); }
-:root[data-theme='dark'] { --grid: rgba(255, 214, 140, .14); }
+:root[data-wall='dots'] .pl-backdrop { background-image: radial-gradient(circle at center, var(--grid-dot) 1.1px, transparent 1.6px); background-size: 24px 24px; background-position: 12px 12px; }
+:root { --grid: rgba(0, 0, 0, .10); --grid-dot: rgba(0, 0, 0, .38); }
+:root[data-theme='dark'] { --grid: rgba(255, 255, 255, .10); --grid-dot: rgba(255, 255, 255, .38); }

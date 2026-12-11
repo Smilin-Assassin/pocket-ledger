@@ -23,7 +23,7 @@ function LoanCard({ l, state }: { l: any; state: any }) {
         <span className="num shrink-0 font-bold">{open ? money(out) + ' left' : 'Paid off ✓'}</span>
       </div>
       <div className="mt-2 h-2 overflow-hidden rounded-full bg-black/10" role="progressbar" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct} aria-label="Paid back">
-        <div className="h-full rounded-full bg-[var(--accent)]" style={{ width: pct + '%' }} />
+        <div className="h-full rounded-full bg-[var(--ink)]" style={{ width: pct + '%' }} />
       </div>
       <small className={'mt-1 block ' + (late ? 'text-red-700' : 'opacity-70')}>
         {isAll() ? pname(l.person) + ', ' : ''}{money(paid, { whole: true })} of {money(+l.amount, { whole: true })} paid back ({pct}%), since {fmtDate(l.date)}{l.due ? `, ${late ? 'was due' : 'due'} ${fmtDate(l.due)}` : ''}
@@ -74,7 +74,7 @@ export function Loans({ onAdd }: { onAdd: () => void }) {
   const panel = 'divide-y divide-[var(--line)] overflow-hidden rounded-[24px] border border-[var(--line)] bg-white/45 dark:bg-white/5'
   return (
     <div className="grid gap-5">
-      {!state.readOnly && <div className="flex justify-end"><GlassButton size="md" material="tinted" className="bg-[var(--accent)] text-white" onClick={onAdd}>Add a loan</GlassButton></div>}
+      {!state.readOnly && <div className="flex justify-end"><GlassButton size="md" className="font-extrabold" onClick={onAdd}>Add a loan</GlassButton></div>}
       <Card className="grid grid-cols-2 gap-2 p-4 text-center">
         <div><small className="block opacity-70">Owed to {isAll() ? 'the group' : 'you'}</small><b className="num text-[15px]">{money(sum(lentOpen, loanOutstanding))}</b><small className="block opacity-60">{lentOpen.length} open</small></div>
         <div><small className="block opacity-70">{isAll() ? 'Owed by the group' : 'You owe'}</small><b className="num text-[15px]">{money(sum(borrowedOpen, loanOutstanding))}</b><small className="block opacity-60">{borrowedOpen.length} open</small></div>

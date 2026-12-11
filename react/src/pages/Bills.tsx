@@ -8,7 +8,7 @@ import {
 import { payBill, skipBill, removeWithUndo } from '@/data/actions.js'
 import { money, num, monthKey, monthName, dateIn, toast, saveFile } from '@/data/util.js'
 
-const DOT: Record<string, string> = { green: '#2E9E6B', amber: '#E0A030', red: '#C0392B', done: '#9AA0A6', off: '#C9C9C9' }
+const DOT: Record<string, string> = { green: '#2E9E6B', amber: '#E0A030', red: '#C0392B', done: '#9A9A9A', off: '#CFCFCF' }
 const panel = 'divide-y divide-[var(--line)] overflow-hidden rounded-[24px] border border-[var(--line)] bg-white/45 dark:bg-white/5'
 const Dot = ({ c }: { c: string }) => <span className="mt-1.5 size-3 shrink-0 rounded-full" style={{ background: DOT[c] || DOT.green }} />
 const amountInput = 'h-10 w-24 rounded-xl border border-[var(--line)] bg-white/70 px-3 text-[16px] outline-none dark:bg-white/10'
@@ -37,7 +37,7 @@ export function Bills({ onAdd }: { onAdd: () => void }) {
 
   return (
     <div className="grid gap-5">
-      {!state.readOnly && <div className="flex justify-end"><GlassButton size="md" material="tinted" className="bg-[var(--accent)] text-white" onClick={onAdd}>Add a bill</GlassButton></div>}
+      {!state.readOnly && <div className="flex justify-end"><GlassButton size="md" className="font-extrabold" onClick={onAdd}>Add a bill</GlassButton></div>}
 
       <section>
         <h3 className="mb-2 px-1 text-[13px] font-bold opacity-70">Due soon</h3>

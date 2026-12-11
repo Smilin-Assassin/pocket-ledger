@@ -11,3 +11,5 @@ export const IPrev = () => <I><path d="M15 6l-6 6 6 6" /></I>
 export const INext = () => <I><path d="M9 6l6 6-6 6" /></I>
 export const IMoon = () => <I><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></I>
 export const ISun = () => <I><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5" /></I>
+export const IGrid = () => <I><path d="M4 4h16v16H4zM4 12h16M12 4v16" /></I>
+export const IDots = () => <I><path d="M6 6h.01M12 6h.01M18 6h.01M6 12h.01M12 12h.01M18 12h.01M6 18h.01M12 18h.01M18 18h.01" strokeWidth="3" /></I>

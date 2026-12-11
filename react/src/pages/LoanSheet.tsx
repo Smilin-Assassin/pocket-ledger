@@ -36,7 +36,7 @@ export function LoanSheet({ onClose }: { onClose: () => void }) {
         <label className="flex items-center gap-3 text-sm"><input type="checkbox" className="size-5" checked={inMonth} onChange={(e) => setInMonth(e.target.checked)} />Count it in this month's left to spend</label>
         {err && <p className="text-sm text-red-700" role="alert">{err}</p>}
         <div className="sticky bottom-0 -mx-1 bg-[var(--bg)] px-1 pb-1 pt-2">
-          <GlassButton size="lg" material="tinted" className="w-full bg-[var(--accent)] text-white" onClick={save}>Save loan</GlassButton>
+          <GlassButton size="lg" className="w-full font-extrabold" onClick={save}>Save loan</GlassButton>
         </div>
       </div>
     </Sheet>

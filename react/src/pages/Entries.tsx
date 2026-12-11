@@ -9,8 +9,8 @@ import { money, monthName, sum, fmtDate } from '@/data/util.js'
 type F = 'all' | 'expense' | 'income' | 'savings'
 const FILTERS = [{ value: 'all' as F, label: 'All' }, { value: 'expense' as F, label: 'Spent' }, { value: 'income' as F, label: 'Income' }, { value: 'savings' as F, label: 'Savings' }]
 const META: Record<string, [string, string, string]> = {
-  expense: ['var(--c4)', 'text-red-800 dark:text-red-300', '−'], income: ['var(--c3)', 'text-emerald-800 dark:text-emerald-300', '+'],
-  save: ['var(--c2)', '', '→ '], withdraw: ['var(--c2)', '', '← '], move: ['var(--c6)', '', ''], carryover: ['var(--c3)', 'text-emerald-800 dark:text-emerald-300', '+'],
+  expense: ['var(--c4)', '', '−'], income: ['var(--c3)', '', '+'],
+  save: ['var(--c2)', '', '→ '], withdraw: ['var(--c2)', '', '← '], move: ['var(--c6)', '', ''], carryover: ['var(--c3)', '', '+'],
 }
 const byNewest = (a: any, b: any) => (b.date || '').localeCompare(a.date || '') || (b.created || 0) - (a.created || 0)
 
@@ -54,7 +54,7 @@ export function Entries({ onEdit }: { onEdit: (id: string) => void }) {
         <>
           <div className="flex flex-wrap items-baseline justify-between gap-2 px-1 text-sm">
             <span><b>{rows.length}</b> entr{rows.length === 1 ? 'y' : 'ies'} in {monthName(ui.month)}</span>
-            <span className="num">{out ? <b className="text-red-800 dark:text-red-300">−{money(out)}</b> : null}{out && inc ? '  ' : ''}{inc ? <b className="text-emerald-800 dark:text-emerald-300">+{money(inc)}</b> : null}</span>
+            <span className="num">{out ? <b className="">−{money(out)}</b> : null}{out && inc ? '  ' : ''}{inc ? <b className="">+{money(inc)}</b> : null}</span>
           </div>
           {groups.map(([date, list]) => (
             <section key={date}>

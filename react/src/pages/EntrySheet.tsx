@@ -103,7 +103,7 @@ export function EntrySheet({ editId, onClose }: { editId: string | null; onClose
           <input className={field} type="date" value={date} onChange={(e) => setDate(e.target.value)} />
           <input className={field} placeholder="Note (optional)" value={note} onChange={(e) => setNote(e.target.value)} />
           {err && <p className="text-sm text-red-700" role="alert">{err}</p>}
-          <div className="sticky bottom-0 -mx-1 bg-[var(--bg)] px-1 pb-1 pt-2"><GlassButton size="lg" material="tinted" className="w-full bg-[var(--accent)] text-white" onClick={submit}>{old ? 'Update' : 'Add'}</GlassButton></div>
+          <div className="sticky bottom-0 -mx-1 bg-[var(--bg)] px-1 pb-1 pt-2"><GlassButton size="lg" className="w-full font-extrabold" onClick={submit}>{old ? 'Update' : 'Add'}</GlassButton></div>
         </div>
       </div>
     </div>

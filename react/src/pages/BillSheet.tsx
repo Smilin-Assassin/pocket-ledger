@@ -43,7 +43,7 @@ export function BillSheet({ onClose }: { onClose: () => void }) {
         </select>
         {err && <p className="text-sm text-red-700" role="alert">{err}</p>}
         <div className="sticky bottom-0 -mx-1 bg-[var(--bg)] px-1 pb-1 pt-2">
-          <GlassButton size="lg" material="tinted" className="w-full bg-[var(--accent)] text-white" onClick={save}>Save reminder</GlassButton>
+          <GlassButton size="lg" className="w-full font-extrabold" onClick={save}>Save reminder</GlassButton>
         </div>
         <p className="text-sm opacity-70">Bills turn green, then amber, then red as the due day gets close. Nothing is added until you tap Paid.</p>
       </div>

@@ -11,7 +11,7 @@ import { BillSheet } from '@/pages/BillSheet'
 import { More, type Sub } from '@/pages/More'
 import { Loans } from '@/pages/Loans'
 import { LoanSheet } from '@/pages/LoanSheet'
-import { IBill, IHome, IList, IMore, IMoon, INext, IPlus, IPrev, ISun } from './icons'
+import { IBill, IDots, IGrid, IHome, IList, IMore, IMoon, INext, IPlus, IPrev, ISun } from './icons'
 
 type Page = 'home' | 'entries' | 'bills' | 'more'
 const TABS = [
@@ -30,6 +30,11 @@ export function AppShell() {
   const [sub, setSub] = useState<Sub | null>(null)
   const pick = (v: Page) => { setSub(null); setPage(v) }
   const [dark, setDark] = useState(document.documentElement.getAttribute('data-theme') === 'dark')
+  const [wall, setWall] = useState<'grid' | 'dots'>(document.documentElement.getAttribute('data-wall') === 'dots' ? 'dots' : 'grid')
+  useEffect(() => {
+    if (wall === 'dots') document.documentElement.setAttribute('data-wall', 'dots'); else document.documentElement.removeAttribute('data-wall')
+    try { localStorage.setItem('pl-wall', wall) } catch { /* ignore */ }
+  }, [wall])
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
     try { localStorage.setItem('pl-mode', dark ? 'dark' : 'light') } catch { /* ignore */ }
@@ -41,7 +46,10 @@ export function AppShell() {
       <header className="mb-4 flex items-center justify-between gap-3">
         {page === 'more' && sub && <GlassButton size="sm" aria-label="Back" icon={<IPrev />} onClick={() => setSub(null)} />}
         <h1 className="mr-auto text-[26px] font-extrabold">{page === 'more' && sub === 'loans' ? 'Loans' : TABS.find((t) => t.value === page)!.label}</h1>
+        <div className="flex items-center gap-2">
+        <GlassButton size="sm" aria-label={wall === 'grid' ? 'Switch to dotted wallpaper' : 'Switch to grid wallpaper'} icon={wall === 'grid' ? <IDots /> : <IGrid />} onClick={() => setWall(wall === 'grid' ? 'dots' : 'grid')} />
         <GlassButton size="sm" aria-label={dark ? 'Switch to Light' : 'Switch to Dark'} icon={dark ? <ISun /> : <IMoon />} onClick={() => setDark(!dark)} />
+        </div>
       </header>
       <div className="mb-5 flex items-center gap-2">
         <GlassButton size="sm" aria-label="Previous month" icon={<IPrev />} onClick={() => go(-1)} />
@@ -54,7 +62,7 @@ export function AppShell() {
       {sheet && <EntrySheet editId={sheet.id} onClose={() => setSheet(null)} />}
 
       {!sheet && !billSheet && !loanSheet && <nav aria-label="Pages" className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-center gap-3 px-3 pb-[max(14px,env(safe-area-inset-bottom))]">
-        <GlassTabs aria-label="Pages" options={TABS.map((t) => ({ ...t, 'aria-label': t.label, label: t.value === page ? t.label : undefined }))} value={page} onValueChange={pick} size="lg" />
+        <GlassTabs aria-label="Pages" options={TABS.map((t) => ({ ...t, 'aria-label': t.label, label: undefined }))} value={page} onValueChange={pick} size="lg" />
         <GlassButton aria-label="Add entry" className="size-12 shrink-0 !px-0" icon={<IPlus />} onClick={() => setSheet({ id: null })} />
       </nav>}
     </div>
