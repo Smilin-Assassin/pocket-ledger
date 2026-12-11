@@ -26,7 +26,7 @@ E(prev, 12, 40, "Transport", "Taxi", { maybeDup: "e4" });              // possib
   await p.click("#dock [data-p=entries]"); await p.waitForTimeout(700); s = await shape();
   check(s.lblInside && /entries/.test(p.url()), "tapping Entries stretches Entries", s);
   const fill = await p.evaluate(() => getComputedStyle(document.querySelector("#dkPlus"), "::before").backgroundColor + "|" + document.querySelectorAll("#dkPlus circle").length + "|" + document.querySelectorAll("#dkPlus rect").length);
-  check(fill === "rgba(110, 145, 255, 0.35)|1|0", "the + is a single round crystal pill", fill);
+  check(fill === "rgba(245, 175, 60, 0.38)|1|0", "the + is a single round crystal pill", fill);
   await T.end();
   T = await start({ seed, users: { "tom@x.com": "secret12" }, context: { viewport: { width: 360, height: 800 } } }); p = T.p;
   await T.login("tom@x.com", "#home"); await p.waitForTimeout(1500); s = await shape();

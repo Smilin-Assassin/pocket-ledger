@@ -16,7 +16,7 @@ const { start, loadState, URL0 } = require("./lib");
   await reopen();
   check(await attr("data-look") === "coral" && await attr("data-theme") === "light", "a saved Arcade choice is ignored: Light glass", [await attr("data-look"), await attr("data-theme")]);
   const bgLight = await p.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  check(bgLight === "rgb(238, 242, 249)", "Light: cool mist page", bgLight);
+  check(bgLight === "rgb(251, 246, 236)", "Light: warm pearl page", bgLight);
 
   // the colour mesh and the glass
   const mesh = await p.evaluate(() => { const b = getComputedStyle(document.body, "::before"); return { pos: b.position, bg: b.backgroundImage.slice(0, 15), pe: b.pointerEvents }; });
@@ -28,7 +28,7 @@ const { start, loadState, URL0 } = require("./lib");
   check(/blur/.test(await cs(".monthnav", "backdropFilter")), "the month switcher is glass");
   check(/inset/.test(await cs(".dk-isl", "boxShadow")) && /inset/.test(await cs(".monthnav", "boxShadow")), "glass has the light-catching inset rim and layered shadows");
   const addBg = await cs('.hero-panel [data-go-add]', "backgroundColor");
-  check(addBg === "rgba(110, 145, 255, 0.35)", "Add is a tinted crystal pill", addBg);
+  check(addBg === "rgba(245, 175, 60, 0.38)", "Add is a tinted crystal pill", addBg);
 
   // no glow: the buttons carry no coloured halo (only a small neutral shadow)
   const halo = await p.evaluate(() => [".hero-panel [data-go-add]", ".primary"].map(q => { const e = document.querySelector(q); return e ? getComputedStyle(e).boxShadow : ""; }).join(" | "));
@@ -50,6 +50,13 @@ const { start, loadState, URL0 } = require("./lib");
   };
   await lensTest();
 
+
+  // v86: changing page slides but never fades (a fading page makes the glass cards flash dark, then pop back)
+  await p.click("#dock [data-p=bills]");
+  const fades = await p.evaluate(() => { const out = []; for (let i = 0; i < 6; i++) out.push(0); return document.getAnimations().filter(a => a.effect && a.effect.target && a.effect.target.classList && a.effect.target.classList.contains("page")).map(a => a.effect.getKeyframes().some(k => k.opacity !== undefined && k.opacity !== "")); });
+  check(!fades.some(Boolean), "changing page slides without fading (no dark flash on the glass cards)", fades);
+  await p.waitForTimeout(700); await p.click("#dock [data-p=home]"); await p.waitForTimeout(700);
+
   // Settings › Appearance › Glass: Full glass (default) or Light glass
   await T.nav("settings/look");
   check(await attr("data-glass") === "full", "Full glass is the default", await attr("data-glass"));
@@ -65,7 +72,7 @@ const { start, loadState, URL0 } = require("./lib");
   // Dark
   await p.evaluate(() => localStorage.setItem("pl-mode", "dark")); await reopen();
   const bgDark = await p.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  check(await attr("data-theme") === "dark" && bgDark === "rgb(9, 11, 18)", "Dark: midnight page", bgDark);
+  check(await attr("data-theme") === "dark" && bgDark === "rgb(13, 10, 6)", "Dark: warm black page", bgDark);
   const cardD = await p.evaluate(() => getComputedStyle(document.querySelector("#pg-home .panel")).backgroundColor);
   check(cardD === "rgba(255, 255, 255, 0.06)", "Dark cards are nearly clear glass", cardD);
 

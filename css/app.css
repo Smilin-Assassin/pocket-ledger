@@ -2,24 +2,24 @@
 /* Pocket Ledger styles: theme tokens, then the frame (side menu / tab bar), then each part. */
 :root {
   /* Coral Dusk (v50): the app's own look, light and dark, chosen by hand in Settings › Appearance */
-  --bg: #EEF2F9;
+  --bg: #FBF6EC;
   --surface: #FFFFFF;
-  --sunk: #E7ECF5;
-  --ink: #0F1424;
-  --ink-2: #39415A;
-  --ink-3: #566079;
-  --line: #D9E0EC;
-  --accent: #2D55F0;
+  --sunk: #F4ECDB;
+  --ink: #2A1D08;
+  --ink-2: #54442A;
+  --ink-3: #6E5C3E;
+  --line: #E8DCC3;
+  --accent: #A8610A;
   --accent-ink: #FFFFFF;
-  --coral: #2D55F0;
+  --coral: #A8610A;
   --coral-ink: #FFFFFF;
-  --hl: #DDE6FF;
-  --hl-ink: #14246E;
-  --c-spent: #FFA45C;
-  --c-saved: #A98BFF;
-  --c-left: #3CCFA6;
-  --c-bar: #6F93FF;
-  --ring-1: #6F93FF; --ring-2: #A98BFF; --ring-3: #3CCFD8; --ring-4: #FFA45C; --ring-5: #B8C0D2;
+  --hl: #FCE9BE;
+  --hl-ink: #4A2E00;
+  --c-spent: #E26D4F;
+  --c-saved: #F3CE5C;
+  --c-left: #3CB5A0;
+  --c-bar: #E7A23C;
+  --ring-1: #E7A23C; --ring-2: #F3CE5C; --ring-3: #3CB5A0; --ring-4: #E26D4F; --ring-5: #C9BEA6;
   --neg: #C42B24;
   --pos: #12875A;
   --warn-bg: #FFF3D4;
@@ -32,10 +32,10 @@
   color-scheme: light;
 }
 :root[data-theme="dark"] {
-  --bg: #090B12; --surface: #141826; --sunk: #1E2335; --ink: #F2F5FC; --ink-2: #C3CADB; --ink-3: #A0A9BF;
-  --line: #2B3148; --accent: #8DABFF; --accent-ink: #0A1030; --coral: #8DABFF; --coral-ink: #0A1030; --hl: #2A3A78; --hl-ink: #E8EEFF;
-  --c-spent: #FFA45C; --c-saved: #A98BFF; --c-left: #3CCFA6; --c-bar: #8DABFF;
-  --ring-1: #7FA2FF; --ring-2: #B79CFF; --ring-3: #4FD6DE; --ring-4: #FFB070; --ring-5: #6B7690;
+  --bg: #0D0A06; --surface: #1A140C; --sunk: #251D11; --ink: #FBF3E2; --ink-2: #D8CBB0; --ink-3: #B3A583;
+  --line: #3A2E1C; --accent: #F5B94A; --accent-ink: #2B1A00; --coral: #F5B94A; --coral-ink: #2B1A00; --hl: #4D3612; --hl-ink: #FFE9BD;
+  --c-spent: #F08A6A; --c-saved: #F7D56E; --c-left: #4FD1B2; --c-bar: #F5B94A;
+  --ring-1: #F2B24A; --ring-2: #F7D56E; --ring-3: #4FD1B2; --ring-4: #F08A6A; --ring-5: #8A7E66;
   --neg: #FF8F86; --pos: #5BD6A4; --warn-bg: #3B2D12; --warn-ink: #F4D08A;
   color-scheme: dark;
 }
@@ -611,8 +611,8 @@ body.readonly .hero-acts [data-go-add], body.readonly .hero-acts [data-scan] { d
 
 /* ===================== motion: the dock, the liquid highlight, Quick add ===================== */
 /* everything here moves with transform/opacity only, so it stays on the GPU at any refresh rate */
-:root { --dk-edge: #D5DCEA; --dk-chip: #2D55F0; --dk-chip-ink: #FFFFFF; --dk-tag: #0F1424; --dk-tag-ink: #FFFFFF; --dk-ros1: #2D55F0; --dk-ros1-ink: #FFFFFF; --dk-ros-edge: rgba(15, 30, 120, .45); --dk-bar: var(--surface); --dk-soft: color-mix(in srgb, var(--accent) 17%, var(--surface)); --dk-glass: color-mix(in srgb, var(--surface) 76%, transparent); --dk-shadow: color-mix(in srgb, var(--ink) 20%, transparent); }
-:root[data-theme="dark"] { --dk-bar: color-mix(in srgb, var(--surface) 40%, #000); --dk-edge: #05060A; --dk-chip: #8DABFF; --dk-chip-ink: #0A1030; --dk-tag: #F2F5FC; --dk-tag-ink: #090B12; --dk-ros1: #8DABFF; --dk-ros1-ink: #0A1030; --dk-ros-edge: rgba(0, 0, 0, .55); }
+:root { --dk-edge: #E6D9BF; --dk-chip: #A8610A; --dk-chip-ink: #FFFFFF; --dk-tag: #2A1D08; --dk-tag-ink: #FFFFFF; --dk-ros1: #A8610A; --dk-ros1-ink: #FFFFFF; --dk-ros-edge: rgba(90, 50, 0, .45); --dk-bar: var(--surface); --dk-soft: color-mix(in srgb, var(--accent) 17%, var(--surface)); --dk-glass: color-mix(in srgb, var(--surface) 76%, transparent); --dk-shadow: color-mix(in srgb, var(--ink) 20%, transparent); }
+:root[data-theme="dark"] { --dk-bar: color-mix(in srgb, var(--surface) 40%, #000); --dk-edge: #050402; --dk-chip: #F5B94A; --dk-chip-ink: #2B1A00; --dk-tag: #FBF3E2; --dk-tag-ink: #0D0A06; --dk-ros1: #F5B94A; --dk-ros1-ink: #2B1A00; --dk-ros-edge: rgba(0, 0, 0, .55); }
 html { -webkit-tap-highlight-color: transparent; }
 .dk-wrap, .dk-sat, .qa-wrap { display: none; }
 @media (max-width: 899.98px) {
@@ -901,8 +901,8 @@ circle.rep-rest { stroke: var(--v-rest); } i.rep-rest { background: var(--v-rest
    spending ring, budgets and latest entries in three columns).
    ===================================================================================== */
 :root[data-preset="coral"] body { letter-spacing: -.005em; }
-:root[data-preset="coral"][data-theme="dark"] { --dk-bar: #1B2033; }
-:root[data-preset="coral"] :is(.panel, .summary, .bill, .stat-card, .xfer-card, .smart) { border: 0; border-radius: var(--r-card); box-shadow: 0 1px 2px rgba(15, 20, 36, .04), 0 6px 24px rgba(15, 20, 36, .06); }
+:root[data-preset="coral"][data-theme="dark"] { --dk-bar: #221A0F; }
+:root[data-preset="coral"] :is(.panel, .summary, .bill, .stat-card, .xfer-card, .smart) { border: 0; border-radius: var(--r-card); box-shadow: 0 1px 2px rgba(42, 29, 8, .04), 0 6px 24px rgba(42, 29, 8, .06); }
 :root[data-preset="coral"][data-theme="dark"] :is(.panel, .summary, .bill, .stat-card, .xfer-card, .smart) { box-shadow: none; }
 :root[data-preset="coral"] .panel { padding: 20px 22px; }
 :root[data-preset="coral"] :is(.primary, .tile-cfg .primary) { border-radius: 999px; padding: 12px 20px; }
@@ -976,18 +976,18 @@ circle.rep-rest { stroke: var(--v-rest); } i.rep-rest { background: var(--v-rest
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); grid-template-areas: "head head" "cfg cfg" "stats hero" "split hero" "tiles tiles"; }
   :root[data-preset="coral"] .summary > .dash-head { grid-area: head; margin: -6px 0 -12px; }
   :root[data-preset="coral"] .summary > .tile-cfg { grid-area: cfg; }
-  :root[data-preset="coral"] .summary > .hero { grid-area: hero; flex-direction: column; align-items: stretch; justify-content: space-between; border-radius: var(--r-card); padding: 26px; min-height: 230px; box-shadow: 0 1px 2px rgba(15, 20, 36, .04), 0 6px 24px rgba(15, 20, 36, .06); }
+  :root[data-preset="coral"] .summary > .hero { grid-area: hero; flex-direction: column; align-items: stretch; justify-content: space-between; border-radius: var(--r-card); padding: 26px; min-height: 230px; box-shadow: 0 1px 2px rgba(42, 29, 8, .04), 0 6px 24px rgba(42, 29, 8, .06); }
   :root[data-preset="coral"][data-theme="dark"] .summary > .hero { box-shadow: none; }
   :root[data-preset="coral"] .summary .hero .big { font-size: 3.4rem; }
   :root[data-preset="coral"] .summary .hero-acts { justify-content: flex-start; }
   :root[data-preset="coral"] .summary > .stats { grid-area: stats; background: var(--surface); border-radius: var(--r-card) var(--r-card) 0 0; padding: 24px 24px 12px;
-    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 0; box-shadow: 0 -1px 2px rgba(15, 20, 36, .03); }
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 0; box-shadow: 0 -1px 2px rgba(42, 29, 8, .03); }
   :root[data-preset="coral"] .summary > .stats > div:nth-child(odd) { padding-left: 0; border-left: 0; }
   :root[data-preset="coral"] .summary > .stats .v { font-size: 1.6rem; }
-  :root[data-preset="coral"] .summary > [data-tile="split"] { grid-area: split; background: var(--surface); border-radius: 0 0 var(--r-card) var(--r-card); padding: 6px 24px 22px; margin-top: -16px; box-shadow: 0 6px 24px rgba(15, 20, 36, .06); }
+  :root[data-preset="coral"] .summary > [data-tile="split"] { grid-area: split; background: var(--surface); border-radius: 0 0 var(--r-card) var(--r-card); padding: 6px 24px 22px; margin-top: -16px; box-shadow: 0 6px 24px rgba(42, 29, 8, .06); }
   :root[data-preset="coral"][data-theme="dark"] .summary > :is(.stats, [data-tile="split"]) { box-shadow: none; }
   :root[data-preset="coral"] #pg-home > .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-  :root[data-preset="coral"] #pg-home > .tiles > .tile.tile { background: var(--surface); border-radius: 20px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(15, 20, 36, .04), 0 6px 24px rgba(15, 20, 36, .06); }
+  :root[data-preset="coral"] #pg-home > .tiles > .tile.tile { background: var(--surface); border-radius: 20px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(42, 29, 8, .04), 0 6px 24px rgba(42, 29, 8, .06); }
   :root[data-preset="coral"] .grid2 { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-areas: "cats buds recent"; align-items: stretch; }
   :root[data-preset="coral"] .grid2 > .panel { align-content: start; }
   /* three narrow columns: a row's Edit / Delete show when you point at it */
@@ -1049,7 +1049,7 @@ circle.rep-rest { stroke: var(--v-rest); } i.rep-rest { background: var(--v-rest
 
 /* ===== v51: little moments of delight (js/delight.js). transform / opacity only, never in the way of a tap ===== */
 /* A: the logo opening */
-.splash { position: fixed; inset: 0; z-index: 80; background: #0F1424; display: grid; place-content: center; justify-items: center; gap: 18px; pointer-events: none; transition: opacity .3s ease; }
+.splash { position: fixed; inset: 0; z-index: 80; background: #2A1D08; display: grid; place-content: center; justify-items: center; gap: 18px; pointer-events: none; transition: opacity .3s ease; }
 .splash.bye { opacity: 0; }
 .sp-seg { fill: none; stroke-width: 22; animation: spDraw .55s cubic-bezier(.3, .7, .3, 1) both; }
 @keyframes spDraw { from { stroke-dasharray: 0 200; } }
@@ -1074,7 +1074,7 @@ circle.rep-rest { stroke: var(--v-rest); } i.rep-rest { background: var(--v-rest
 @keyframes odoRoll { from { transform: translateY(0); } to { transform: translateY(var(--to)); } }
 .odo-hide { -webkit-text-fill-color: transparent !important; } /* not color: the rolling copy reads the amount's colour (v53 fix) */
 /* D: a coin drops into the ring by the + */
-.coin-pop { position: fixed; z-index: 45; right: 20px; bottom: calc(214px + env(safe-area-inset-bottom, 0px)); width: 56px; height: 56px; border-radius: 50%; background: #2D55F0; box-shadow: 0 8px 24px rgba(15, 20, 36, .3); pointer-events: none; animation: coinBox 1.5s ease both; }
+.coin-pop { position: fixed; z-index: 45; right: 20px; bottom: calc(214px + env(safe-area-inset-bottom, 0px)); width: 56px; height: 56px; border-radius: 50%; background: #E7A23C; box-shadow: 0 8px 24px rgba(42, 29, 8, .3); pointer-events: none; animation: coinBox 1.5s ease both; }
 @media (min-width: 900px) { .coin-pop { bottom: 32px; right: 32px; } }
 .coin-ring { display: block; animation: coinPulse 1.5s ease both; }
 .coin { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: #FFD166; box-shadow: inset 0 0 0 3px #E0A93B; animation: coinFall 1.5s both; }
@@ -1090,11 +1090,11 @@ circle.rep-rest { stroke: var(--v-rest); } i.rep-rest { background: var(--v-rest
 @keyframes burst { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 70% { opacity: 1; transform: translate(var(--x), var(--y)) rotate(var(--r)); } 100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 130px)) rotate(var(--r)); } }
 /* H: the scan beam */
 .scanviz { display: flex; justify-content: center; padding: 4px 0 14px; }
-.scanviz-doc { position: relative; width: 150px; height: 184px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 8px 24px rgba(15, 20, 36, .14); overflow: hidden; padding: 18px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 9px; }
+.scanviz-doc { position: relative; width: 150px; height: 184px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 8px 24px rgba(42, 29, 8, .14); overflow: hidden; padding: 18px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 9px; }
 .scanviz-doc i { display: block; height: 6px; border-radius: 3px; background: #EFE7E0; }
 .scanviz-doc img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.scanviz-tint { position: absolute; inset: 0; background: rgba(79, 124, 255, .12); transform-origin: top; animation: scanTint 1.8s ease-in-out infinite alternate; }
-.scanviz-beam { position: absolute; left: -8px; right: -8px; top: 0; height: 4px; border-radius: 2px; background: #6F93FF; animation: scanBeam 1.8s ease-in-out infinite alternate; }
+.scanviz-tint { position: absolute; inset: 0; background: rgba(245, 175, 60, .14); transform-origin: top; animation: scanTint 1.8s ease-in-out infinite alternate; }
+.scanviz-beam { position: absolute; left: -8px; right: -8px; top: 0; height: 4px; border-radius: 2px; background: #E7A23C; animation: scanBeam 1.8s ease-in-out infinite alternate; }
 @keyframes scanBeam { from { transform: translateY(0); } to { transform: translateY(180px); } }
 @keyframes scanTint { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 .scanviz.still .scanviz-beam, .scanviz.still .scanviz-tint { display: none; }
@@ -1110,11 +1110,11 @@ h1, h2, h3, .hero .big, .fold-t b, .goal-top .pct, .loan-top .num { font-weight:
 /* ===== v61 PAPER CUT ON WARM CREAM: the top of the Dashboard is a layer, not a card. It holds the paper-cut ring (where the money went, Left to spend in
    its middle), one line about the month and Add / Scan. On phones it stays put (body.pin-home, set by pinSync in js/pages/home.js) and the cards slide
    up over it: Needs attention, This month, Budgets, Latest entries, Trends. ===== */
-:root[data-preset="coral"] { --hero: rgba(255, 255, 255, .55); --hero-track: rgba(15, 20, 36, .10); --hero-ink: #0F1424; --hero-ink-2: #444E69; --hero-neg: #C42B24; --hero-btn: rgba(15, 20, 36, .07);
-  --hero-c1: #6F93FF; --hero-c2: #A98BFF; --hero-c3: #3CCFD8; --hero-c4: #FFA45C; --hero-c5: #FF7FA3; --hero-c6: #B8C0D2;
-  --stack-shadow: 0 -10px 28px rgba(15, 20, 36, .12); }
-:root[data-preset="coral"][data-theme="dark"] { --hero: rgba(30, 35, 53, .55); --hero-track: rgba(255, 255, 255, .12); --hero-ink: #F2F5FC; --hero-ink-2: #B4BCD0; --hero-neg: #FFA9A1; --hero-btn: rgba(255, 255, 255, .12);
-  --hero-c1: #7FA2FF; --hero-c2: #B79CFF; --hero-c3: #4FD6DE; --hero-c4: #FFB070; --hero-c5: #FF8FB0; --hero-c6: #6B7690; --stack-shadow: 0 -10px 28px rgba(0, 0, 0, .4); }
+:root[data-preset="coral"] { --hero: rgba(255, 255, 255, .55); --hero-track: rgba(42, 29, 8, .10); --hero-ink: #2A1D08; --hero-ink-2: #5C4A2C; --hero-neg: #C42B24; --hero-btn: rgba(42, 29, 8, .07);
+  --hero-c1: #E7A23C; --hero-c2: #F3CE5C; --hero-c3: #3CB5A0; --hero-c4: #E26D4F; --hero-c5: #E58AA0; --hero-c6: #C9BEA6;
+  --stack-shadow: 0 -10px 28px rgba(42, 29, 8, .12); }
+:root[data-preset="coral"][data-theme="dark"] { --hero: rgba(37, 29, 17, .55); --hero-track: rgba(255, 255, 255, .12); --hero-ink: #FBF3E2; --hero-ink-2: #CDBF9F; --hero-neg: #FFA9A1; --hero-btn: rgba(255, 255, 255, .12);
+  --hero-c1: #F2B24A; --hero-c2: #F7D56E; --hero-c3: #4FD1B2; --hero-c4: #F08A6A; --hero-c5: #F2A0B4; --hero-c6: #8A7E66; --stack-shadow: 0 -10px 28px rgba(0, 0, 0, .4); }
 :root[data-preset="coral"] .hero-panel { background: var(--hero); color: var(--hero-ink); border-radius: 28px; padding: 18px 16px 20px; }
 :root[data-preset="coral"] .hero-panel .hero { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 12px; text-align: center; }
 :root[data-preset="coral"] .hero-ring { position: relative; width: min(268px, 100%); aspect-ratio: 1; container-type: inline-size; }
@@ -1158,7 +1158,7 @@ h1, h2, h3, .hero .big, .fold-t b, .goal-top .pct, .loan-top .num { font-weight:
 :root[data-preset="coral"] .month-panel .cat.c3 .fill { background: var(--hero-c3); } :root[data-preset="coral"] .month-panel .cat.c4 .fill { background: var(--hero-c4); }
 :root[data-preset="coral"] .month-panel .cat.c5 .fill { background: var(--hero-c5); } :root[data-preset="coral"] .month-panel .cat.c6 .fill { background: var(--hero-c6); }
 /* Needs attention: bills due, who owes whom and suggestions share one card, shown only when there is something */
-:root[data-preset="coral"] .attn { background: var(--surface); border-radius: 28px; padding: 18px 20px; display: grid; gap: 14px; box-shadow: 0 1px 2px rgba(15, 20, 36, .04), 0 6px 24px rgba(15, 20, 36, .06); align-content: start; }
+:root[data-preset="coral"] .attn { background: var(--surface); border-radius: 28px; padding: 18px 20px; display: grid; gap: 14px; box-shadow: 0 1px 2px rgba(42, 29, 8, .04), 0 6px 24px rgba(42, 29, 8, .06); align-content: start; }
 :root[data-preset="coral"][data-theme="dark"] .attn { box-shadow: none; }
 :root[data-preset="coral"] .attn > :is(.bills-bar, .owes, .smart) { background: none; box-shadow: none; border: 0; border-radius: 0; padding: 0; margin: 0; color: var(--ink); }
 :root[data-preset="coral"] .attn .bill { background: none; box-shadow: none; border-radius: 0; padding: 0; }
@@ -1209,31 +1209,31 @@ h1, h2, h3, .hero .big, .fold-t b, .goal-top .pct, .loan-top .num { font-weight:
   --glass-card: rgba(255, 255, 255, .45);                 /* cards */
   --glass-btn: rgba(255, 255, 255, .40);
   --glass-border: rgba(255, 255, 255, .80);               /* the 1px rim that catches light */
-  --glass-edge: rgba(15, 20, 36, .09);                    /* hairline that keeps white-on-white glass visible */
+  --glass-edge: rgba(42, 29, 8, .09);                    /* hairline that keeps white-on-white glass visible */
   --glass-hi: rgba(255, 255, 255, .98);                   /* specular highlight on the top-left edge */
   --glass-lo: rgba(255, 255, 255, .24);                   /* the same rim fading toward the bottom-right */
   --glass-spec: inset 0 1px 1.5px rgba(255, 255, 255, .85), inset 1px 0 0 rgba(255, 255, 255, .35), inset 0 -1px 1px rgba(0, 0, 0, .2);   /* curved, polished edge: sharp top-left highlight, soft bottom-right shade */
-  --glass-shadow: 0 1px 2px rgba(15, 20, 36, .06), 0 8px 24px rgba(15, 20, 36, .10), 0 22px 44px -12px rgba(15, 20, 36, .16);
-  --glass-shadow-up: 0 -1px 2px rgba(15, 20, 36, .05), 0 -8px 28px rgba(15, 20, 36, .12), 0 -22px 44px -14px rgba(15, 20, 36, .14);
-  --glass-shadow-soft: 0 1px 2px rgba(15, 20, 36, .05), 0 8px 22px rgba(15, 20, 36, .08);
+  --glass-shadow: 0 1px 2px rgba(42, 29, 8, .06), 0 8px 24px rgba(42, 29, 8, .10), 0 22px 44px -12px rgba(42, 29, 8, .16);
+  --glass-shadow-up: 0 -1px 2px rgba(42, 29, 8, .05), 0 -8px 28px rgba(42, 29, 8, .12), 0 -22px 44px -14px rgba(42, 29, 8, .14);
+  --glass-shadow-soft: 0 1px 2px rgba(42, 29, 8, .05), 0 8px 22px rgba(42, 29, 8, .08);
   --glass-filter: blur(24px) saturate(190%);
   --glass-filter-card: blur(24px) saturate(190%);
   --glass-filter-soft: blur(24px) saturate(190%);
   /* tinted translucent crystal pills: + Add, the active dock item, the centre +, primary buttons */
-  --pill-bg: rgba(110, 145, 255, .35); --pill-ink: #14246E;
-  --pill-rim: inset 0 1px 1.5px rgba(255, 255, 255, .95), inset 0 -1px 1px rgba(0, 0, 0, .2), inset 0 0 14px rgba(255, 255, 255, .34), 0 0 0 1px rgba(255, 255, 255, .70), 0 4px 12px rgba(15, 20, 36, .12);
-  --glass-toast: rgba(15, 20, 36, .80);
-  --glass-toast-solid: #0F1424;
-  --glass-scrim: rgba(15, 20, 36, .30);
+  --pill-bg: rgba(245, 175, 60, .38); --pill-ink: #4A2E00;
+  --pill-rim: inset 0 1px 1.5px rgba(255, 255, 255, .95), inset 0 -1px 1px rgba(0, 0, 0, .2), inset 0 0 14px rgba(255, 255, 255, .34), 0 0 0 1px rgba(255, 255, 255, .70), 0 4px 12px rgba(42, 29, 8, .12);
+  --glass-toast: rgba(42, 29, 8, .80);
+  --glass-toast-solid: #2A1D08;
+  --glass-scrim: rgba(42, 29, 8, .30);
   --stack-shadow: var(--glass-shadow-up);
-  --mesh: radial-gradient(62% 46% at 4% 2%, rgba(56, 189, 248, .42), transparent 70%),
-          radial-gradient(54% 44% at 100% 14%, rgba(167, 139, 250, .40), transparent 70%),
-          radial-gradient(64% 48% at 82% 100%, rgba(255, 228, 196, .85), transparent 72%),
-          radial-gradient(46% 38% at 0% 90%, rgba(147, 197, 253, .38), transparent 70%);
+  --mesh: radial-gradient(62% 46% at 4% 2%, rgba(255, 200, 87, .50), transparent 70%),
+          radial-gradient(54% 44% at 100% 14%, rgba(255, 168, 98, .36), transparent 70%),
+          radial-gradient(64% 48% at 82% 100%, rgba(255, 238, 206, .95), transparent 72%),
+          radial-gradient(46% 38% at 0% 90%, rgba(244, 196, 120, .40), transparent 70%);
 }
 :root[data-theme="dark"] {
   --glass-bg: rgba(255, 255, 255, .06);
-  --glass-bg-strong: rgba(22, 26, 42, .82);
+  --glass-bg-strong: rgba(26, 20, 12, .84);
   --glass-card: rgba(255, 255, 255, .06);
   --glass-btn: rgba(255, 255, 255, .08);
   --glass-border: rgba(255, 255, 255, .14);
@@ -1241,47 +1241,47 @@ h1, h2, h3, .hero .big, .fold-t b, .goal-top .pct, .loan-top .num { font-weight:
   --glass-hi: rgba(255, 255, 255, .26);
   --glass-lo: rgba(255, 255, 255, .04);
   --glass-spec: inset 0 1px 1px rgba(255, 255, 255, .35), inset 1px 0 0 rgba(255, 255, 255, .12), inset 0 -1px 1px rgba(0, 0, 0, .2);
-  --pill-bg: rgba(110, 145, 255, .35); --pill-ink: #F2F5FC;
-  --pill-rim: inset 0 1px 1px rgba(255, 255, 255, .55), inset 0 -1px 1px rgba(0, 0, 0, .25), inset 0 0 14px rgba(140, 170, 255, .30), 0 0 0 1px rgba(255, 255, 255, .32), 0 4px 12px rgba(0, 0, 0, .35);
+  --pill-bg: rgba(245, 175, 60, .34); --pill-ink: #FFF3DC;
+  --pill-rim: inset 0 1px 1px rgba(255, 255, 255, .55), inset 0 -1px 1px rgba(0, 0, 0, .25), inset 0 0 14px rgba(255, 205, 110, .30), 0 0 0 1px rgba(255, 255, 255, .32), 0 4px 12px rgba(0, 0, 0, .35);
   --glass-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 10px 28px rgba(0, 0, 0, .42), 0 24px 48px -12px rgba(0, 0, 0, .55);
   --glass-shadow-up: 0 -1px 2px rgba(0, 0, 0, .3), 0 -10px 30px rgba(0, 0, 0, .44), 0 -24px 48px -14px rgba(0, 0, 0, .52);
   --glass-shadow-soft: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 22px rgba(0, 0, 0, .34);
-  --glass-toast: rgba(52, 58, 82, .80);
-  --glass-toast-solid: #343A52;
+  --glass-toast: rgba(70, 54, 30, .80);
+  --glass-toast-solid: #463620;
   --glass-scrim: rgba(0, 0, 0, .50);
-  --mesh: radial-gradient(62% 46% at 4% 2%, rgba(67, 56, 202, .62), transparent 70%),
-          radial-gradient(54% 44% at 100% 14%, rgba(139, 92, 246, .46), transparent 70%),
-          radial-gradient(64% 48% at 82% 100%, rgba(34, 211, 238, .34), transparent 72%),
-          radial-gradient(46% 38% at 0% 90%, rgba(79, 70, 229, .40), transparent 70%);
+  --mesh: radial-gradient(62% 46% at 4% 2%, rgba(176, 108, 18, .60), transparent 70%),
+          radial-gradient(54% 44% at 100% 14%, rgba(222, 130, 40, .42), transparent 70%),
+          radial-gradient(64% 48% at 82% 100%, rgba(140, 84, 12, .50), transparent 72%),
+          radial-gradient(46% 38% at 0% 90%, rgba(255, 190, 80, .22), transparent 70%);
 }
 
 /* Light glass (v83, Settings › Appearance › Glass): the same look, calmer. Less blur and shine, a fainter mesh and more solid
    surfaces. It only changes the tokens above, so every glass part follows. Saved per device in pl-glass; the default is Full glass. */
 :root[data-glass="light"]:not([data-theme="dark"]) {
   --glass-bg: rgba(255, 255, 255, .82); --glass-bg-strong: rgba(255, 255, 255, .96); --glass-card: rgba(255, 255, 255, .90); --glass-btn: rgba(255, 255, 255, .78);
-  --glass-border: rgba(255, 255, 255, .85); --glass-edge: rgba(15, 20, 36, .08); --glass-hi: rgba(255, 255, 255, .70); --glass-lo: rgba(255, 255, 255, .10);
+  --glass-border: rgba(255, 255, 255, .85); --glass-edge: rgba(42, 29, 8, .08); --glass-hi: rgba(255, 255, 255, .70); --glass-lo: rgba(255, 255, 255, .10);
   --glass-spec: inset 0 1px 1px rgba(255, 255, 255, .70), inset 0 -1px 1px rgba(0, 0, 0, .08);
-  --pill-bg: rgba(110, 145, 255, .62); --pill-rim: inset 0 1px 1px rgba(255, 255, 255, .80), inset 0 -1px 1px rgba(0, 0, 0, .12), 0 0 0 1px rgba(255, 255, 255, .55), 0 3px 8px rgba(15, 20, 36, .12);
-  --glass-shadow: 0 1px 2px rgba(15, 20, 36, .05), 0 6px 18px rgba(15, 20, 36, .07);
-  --glass-shadow-up: 0 -1px 2px rgba(15, 20, 36, .04), 0 -6px 20px rgba(15, 20, 36, .08);
-  --glass-shadow-soft: 0 1px 2px rgba(15, 20, 36, .04), 0 4px 12px rgba(15, 20, 36, .06);
+  --pill-bg: rgba(245, 175, 60, .66); --pill-rim: inset 0 1px 1px rgba(255, 255, 255, .80), inset 0 -1px 1px rgba(0, 0, 0, .12), 0 0 0 1px rgba(255, 255, 255, .55), 0 3px 8px rgba(42, 29, 8, .12);
+  --glass-shadow: 0 1px 2px rgba(42, 29, 8, .05), 0 6px 18px rgba(42, 29, 8, .07);
+  --glass-shadow-up: 0 -1px 2px rgba(42, 29, 8, .04), 0 -6px 20px rgba(42, 29, 8, .08);
+  --glass-shadow-soft: 0 1px 2px rgba(42, 29, 8, .04), 0 4px 12px rgba(42, 29, 8, .06);
   --glass-filter: blur(10px) saturate(120%); --glass-filter-card: blur(8px) saturate(115%); --glass-filter-soft: blur(6px) saturate(110%);
-  --mesh: radial-gradient(52% 38% at 6% 4%, rgba(45, 85, 240, .08), transparent 70%),
-          radial-gradient(48% 40% at 100% 12%, rgba(169, 139, 255, .11), transparent 70%),
-          radial-gradient(60% 44% at 84% 100%, rgba(60, 207, 216, .08), transparent 72%);
+  --mesh: radial-gradient(52% 38% at 6% 4%, rgba(255, 200, 87, .18), transparent 70%),
+          radial-gradient(48% 40% at 100% 12%, rgba(255, 168, 98, .14), transparent 70%),
+          radial-gradient(60% 44% at 84% 100%, rgba(255, 238, 206, .60), transparent 72%);
 }
 :root[data-glass="light"][data-theme="dark"] {
-  --glass-bg: rgba(30, 35, 53, .80); --glass-bg-strong: rgba(22, 26, 42, .95); --glass-card: rgba(24, 28, 44, .88); --glass-btn: rgba(255, 255, 255, .10);
+  --glass-bg: rgba(37, 29, 17, .80); --glass-bg-strong: rgba(26, 20, 12, .95); --glass-card: rgba(30, 23, 14, .88); --glass-btn: rgba(255, 255, 255, .10);
   --glass-border: rgba(255, 255, 255, .10); --glass-edge: rgba(255, 255, 255, .08); --glass-hi: rgba(255, 255, 255, .16); --glass-lo: rgba(255, 255, 255, .03);
   --glass-spec: inset 0 1px 1px rgba(255, 255, 255, .18), inset 0 -1px 1px rgba(0, 0, 0, .2);
-  --pill-bg: rgba(110, 145, 255, .58); --pill-rim: inset 0 1px 1px rgba(255, 255, 255, .35), inset 0 -1px 1px rgba(0, 0, 0, .25), 0 0 0 1px rgba(255, 255, 255, .24), 0 3px 8px rgba(0, 0, 0, .32);
+  --pill-bg: rgba(245, 175, 60, .56); --pill-rim: inset 0 1px 1px rgba(255, 255, 255, .35), inset 0 -1px 1px rgba(0, 0, 0, .25), 0 0 0 1px rgba(255, 255, 255, .24), 0 3px 8px rgba(0, 0, 0, .32);
   --glass-shadow: 0 1px 2px rgba(0, 0, 0, .30), 0 6px 18px rgba(0, 0, 0, .34);
   --glass-shadow-up: 0 -1px 2px rgba(0, 0, 0, .26), 0 -6px 20px rgba(0, 0, 0, .34);
   --glass-shadow-soft: 0 1px 2px rgba(0, 0, 0, .26), 0 4px 12px rgba(0, 0, 0, .28);
   --glass-filter: blur(10px) saturate(120%); --glass-filter-card: blur(8px) saturate(115%); --glass-filter-soft: blur(6px) saturate(110%);
-  --mesh: radial-gradient(52% 38% at 6% 4%, rgba(79, 124, 255, .10), transparent 70%),
-          radial-gradient(48% 40% at 100% 12%, rgba(169, 139, 255, .08), transparent 70%),
-          radial-gradient(60% 44% at 84% 100%, rgba(60, 207, 216, .05), transparent 72%);
+  --mesh: radial-gradient(52% 38% at 6% 4%, rgba(176, 108, 18, .22), transparent 70%),
+          radial-gradient(48% 40% at 100% 12%, rgba(222, 130, 40, .16), transparent 70%),
+          radial-gradient(60% 44% at 84% 100%, rgba(140, 84, 12, .18), transparent 72%);
 }
 
 /* 1. ambient backdrop: fixed behind everything, never takes a tap */
@@ -1313,7 +1313,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; bottom: 
 .dk-sat button.hot { background: var(--accent); }
 .dk-sat button span { background: var(--glass-bg-strong); box-shadow: var(--glass-spec), var(--glass-shadow-soft); }
 .nav { background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); border-color: var(--glass-border); box-shadow: inset 0 1px 0 var(--glass-hi), var(--glass-shadow-up); }
-@media (min-width: 900px) { .nav { box-shadow: inset -1px 0 0 var(--glass-lo), inset 1px 0 0 var(--glass-hi), 10px 0 32px -12px rgba(15, 20, 36, .16); } }
+@media (min-width: 900px) { .nav { box-shadow: inset -1px 0 0 var(--glass-lo), inset 1px 0 0 var(--glass-hi), 10px 0 32px -12px rgba(42, 29, 8, .16); } }
 .monthnav, :root[data-preset="coral"] body.pin-home .monthnav { background: var(--glass-bg); -webkit-backdrop-filter: var(--glass-filter-soft); backdrop-filter: var(--glass-filter-soft); border-color: var(--glass-border); box-shadow: var(--glass-spec), 0 0 0 1px var(--glass-edge), var(--glass-shadow-soft); }
 .fab { box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .38), inset -1px -1px 0 rgba(255, 255, 255, .08), var(--glass-shadow); }
 
@@ -1324,9 +1324,9 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; bottom: 
 .chat { box-shadow: var(--glass-spec), var(--glass-shadow); }
 .qa-scrim { background: var(--glass-scrim); -webkit-backdrop-filter: var(--glass-filter-soft); backdrop-filter: var(--glass-filter-soft); }
 .pick-pop, :root[data-theme="dark"] .pick-pop { --pk-glass: var(--glass-bg-strong); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); border-color: var(--glass-border); box-shadow: var(--glass-spec), var(--glass-shadow); }
-.toast { background: var(--glass-toast); color: #F2F5FC; -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter);
+.toast { background: var(--glass-toast); color: #FBF3E2; -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter);
   box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .22), inset -1px -1px 0 rgba(255, 255, 255, .05), var(--glass-shadow); }
-.toast-act { color: #F2F5FC; }
+.toast-act { color: #FBF3E2; }
 
 /* buttons: translucent with a light-catching rim; the solid ones keep their colour (text on them must stay readable) */
 .ghost { background: var(--glass-btn); box-shadow: var(--glass-spec), 0 0 0 1px var(--glass-edge); }
@@ -1353,7 +1353,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; bottom: 
   .dk-plus .dk-ros .p1 { fill: transparent; }
 }
 .summary .hero .ghost, .msg .ghost { box-shadow: none; }
-.seg button[aria-pressed="true"], .modeseg button[aria-pressed="true"] { box-shadow: var(--glass-spec), 0 2px 6px rgba(15, 20, 36, .10); }
+.seg button[aria-pressed="true"], .modeseg button[aria-pressed="true"] { box-shadow: var(--glass-spec), 0 2px 6px rgba(42, 29, 8, .10); }
 
 /* fallback 1: this browser can't blur what's behind (older Android WebView): plain solid surfaces, same shapes */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {

@@ -165,8 +165,10 @@ function onPage(id, first) {
     const el = document.querySelector(`.page[data-page="${id}"]`);
     if (el && el.animate) {
       const dir = rank(id) >= rank(prevPage) ? 1 : -1;
-      el.animate(isPhone() ? [{ transform: `translate3d(${dir * 42}px,0,0)`, opacity: 0 }, { transform: "none", opacity: 1 }]
-        : [{ transform: `translate3d(0,${dir * 14}px,0)`, opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 460, easing: ease() });
+      // slide only, never fade (v86): a page that is partly see-through (opacity under 1) stops its glass cards from blurring
+      // the colour mesh behind them, so they'd flash dark for the whole slide and then pop back to full colour
+      el.animate(isPhone() ? [{ transform: `translate3d(${dir * 42}px,0,0)` }, { transform: "none" }]
+        : [{ transform: `translate3d(0,${dir * 14}px,0)` }, { transform: "none" }], { duration: 460, easing: ease() });
     }
   }
   prevPage = id;

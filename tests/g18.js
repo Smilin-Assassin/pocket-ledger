@@ -66,7 +66,7 @@ E(prev, 12, 40, "Transport", "Taxi", { maybeDup: "e4" });              // possib
   check(one, "phone: cards stack in one column");
   // dark
   await p.evaluate(() => { localStorage.setItem("pl-mode", "dark"); window.plApplyTheme(); }); await p.waitForTimeout(200);
-  check(await p.evaluate(() => document.documentElement.getAttribute("data-theme")) === "dark" && await p.evaluate(() => getComputedStyle(document.body).backgroundColor) === "rgb(9, 11, 18)", "Dark is midnight");
+  check(await p.evaluate(() => document.documentElement.getAttribute("data-theme")) === "dark" && await p.evaluate(() => getComputedStyle(document.body).backgroundColor) === "rgb(13, 10, 6)", "Dark is warm black");
   check((await T.denied()).length === 0, "no rule denials", await T.denied());
   await T.end();
 })();
