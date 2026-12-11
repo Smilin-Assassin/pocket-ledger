@@ -53,6 +53,7 @@ A household in the Maldives wants to know, at any moment, **how much is left to 
 
 ## Release history (newest first)
 
+- December 2026 (pl-v92): React preview gains the Bills page: due-soon list with Paid and Skip, monthly recurring summary, add a bill or reminder, calendar file, pause/resume, delete with undo. Added a shared plain bottom sheet (`react/src/components/Sheet.tsx`), `pages/Bills.tsx` and `pages/BillSheet.tsx`.
 - December 2026 (pl-v91): React preview glass, checked at a phone's pixel density (2.75x). On the phone the grid vanished inside the cards because thin lines and the glass's own blur washed it out. Grid lines are now 1.5px and stronger, and the card glass has no blur and less inner shading (`react/src/components/Card.tsx`).
 - December 2026 (pl-v90): React preview glass fixes. The glass bends a picture of the page that cannot see ::before layers, so the old background left it flat and grey. The background is now a real element (a fine line grid, Faris's choice), the cards are clear glass with a thick bevel, edge shine and colour split (`react/src/components/Card.tsx`), the Entries list is a plain panel (a tall glass card is expensive), the bottom bar hides while the Add sheet is open (its glass showed through as a blob), and the Add button is tinted.
 - December 2026 (pl-v89): React preview fixes from the phone (also: the orange glow background is replaced by a quiet paper grain, Faris's choice): the Add sheet no longer hides its Add button behind the keyboard, and a negative "Left to spend" figure stays inside the ring.

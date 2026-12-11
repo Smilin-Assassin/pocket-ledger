@@ -10,7 +10,7 @@ const { start, loadState } = require("../tests/lib");
   check(!(await p.innerText("body")).includes("19,700.00"), "month switch changes the numbers");
   await p.click('button[aria-label="Next month"]'); await p.waitForTimeout(600);
   check((await p.innerText("body")).includes("19,700.00"), "and back again");
-  await p.click('[role=radio][aria-label="Bills"], [aria-label="Bills"]'); await p.waitForTimeout(800);
+  await p.click('[aria-label="More"]'); await p.waitForTimeout(800);
   check((await p.innerText("body")).includes("isn't in the React version yet"), "other pages show a 'coming next' note");
   // Add, see, edit and delete an entry
   await p.click('button[aria-label="Add entry"]'); await p.waitForTimeout(500);
@@ -31,6 +31,22 @@ const { start, loadState } = require("../tests/lib");
   if (!(await p.locator('button:has-text("Delete")').count())) { await p.click('button:has-text("Eating out")'); await p.waitForTimeout(300); }
   await p.click('button:has-text("Delete")'); await p.waitForTimeout(700);
   check(!(await p.innerText("body")).includes("react test coffee"), "deleting removes it from the list");
+  // Bills: add a reminder, pay it, undo it, delete it
+  await p.click('[aria-label="Bills"]'); await p.waitForTimeout(800);
+  await p.click('button:has-text("Add a bill")'); await p.waitForTimeout(500);
+  await p.click('button:has-text("Save reminder")'); await p.waitForTimeout(300);
+  check((await p.innerText("body")).includes("Give it a name"), "a bill without a name is refused");
+  await p.fill('input[placeholder^="Name"]', "React test internet"); await p.fill('input[placeholder="Usual amount"]', "450");
+  await p.fill('input[placeholder^="Day of the month"]', String(new Date().getDate()));
+  await p.click('button:has-text("Save reminder")'); await p.waitForTimeout(800);
+  check((await p.innerText("body")).includes("React test internet"), "the new bill shows in Bills");
+  await p.click('button:has-text("Paid")'); await p.waitForTimeout(500);
+  await p.click('button:has-text("Save"):not(:has-text("reminder"))'); await p.waitForTimeout(800);
+  db = await T.db(); check(Object.values(db).some(v => JSON.stringify(v).includes("recurringId") && JSON.stringify(v).includes("React test internet")), "Paid adds the entry");
+  await p.click('button:has-text("Undo")'); await p.waitForTimeout(800);
+  check((await p.locator('button:has-text("Undo")').count()) === 0, "Undo puts it back to still to pay");
+  await p.click('button:has-text("Delete")'); await p.waitForTimeout(800);
+  check(!(await p.innerText("body")).includes("React test internet"), "deleting the bill removes it");
   await p.screenshot({ path: "/tmp/r-mesh.png" });
   T.errs.splice(0, T.errs.length, ...T.errs.filter(e => !/GL Driver Message/.test(e)));
   await T.end();
