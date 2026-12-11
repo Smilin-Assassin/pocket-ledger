@@ -11,7 +11,23 @@ const { start, loadState } = require("../tests/lib");
   await p.click('button[aria-label="Next month"]'); await p.waitForTimeout(600);
   check((await p.innerText("body")).includes("19,700.00"), "and back again");
   await p.click('[aria-label="More"]'); await p.waitForTimeout(800);
-  check((await p.innerText("body")).includes("isn't in the React version yet"), "other pages show a 'coming next' note");
+  check((await p.innerText("body")).includes("isn't in the React version yet"), "More lists the pages still coming next");
+  // Loans: add, partly repay, delete
+  await p.click('button:has-text("Loans")'); await p.waitForTimeout(500);
+  await p.click('button:has-text("Add a loan")'); await p.waitForTimeout(400);
+  await p.click('button:has-text("Save loan")'); await p.waitForTimeout(300);
+  check((await p.innerText("body")).includes("Enter the amount."), "a loan without an amount is refused");
+  await p.fill('input[placeholder="Amount"]', "1000"); await p.click('button:has-text("Save loan")'); await p.waitForTimeout(300);
+  check((await p.innerText("body")).includes("Who is it with?"), "a loan without a name is refused");
+  await p.fill('input[placeholder^="Who did you"]', "Zed Test"); await p.click('button:has-text("Save loan")'); await p.waitForTimeout(900);
+  check((await p.innerText("body")).includes("Lent to Zed Test"), "new loan shows in Loans");
+  await p.click('button:has-text("They paid some back")'); await p.waitForTimeout(300);
+  await p.fill('input[aria-label="Amount paid back"]', "400");
+  await p.click('button:has-text("Save"):not([aria-label])'); await p.waitForTimeout(900);
+  check((await p.innerText("body")).includes("600.00 left"), "repayment reduces what is left");
+  await p.click('button[aria-label="Delete this loan"]'); await p.waitForTimeout(800);
+  check(!(await p.innerText("body")).includes("Lent to Zed Test"), "deleting the loan removes it");
+  await p.click('button[aria-label="Back"]'); await p.waitForTimeout(300);
   // Add, see, edit and delete an entry
   await p.click('button[aria-label="Add entry"]'); await p.waitForTimeout(500);
   await p.fill('input[placeholder="Amount"]', "0"); await p.click('button:has-text("Add"):not([aria-label])'); await p.waitForTimeout(300);
