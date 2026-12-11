@@ -30,7 +30,7 @@ const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebK
   // the calm card and the coral + (after the opening and the rolling number have finished)
   await p.waitForFunction(() => !document.querySelector(".odo, #splash"), null, { timeout: 5000 });
   const look = await p.evaluate(() => { const cs = s => getComputedStyle(document.querySelector(s));
-    return { heroTone: getComputedStyle(document.documentElement).getPropertyValue("--hero").trim().toLowerCase(), big: cs("#leftBig").color, add: cs('.hero-panel [data-go-add]').backgroundColor, plus: getComputedStyle(document.querySelector("#dkPlus"), "::before").backgroundColor, bubble: cs("#dock .dk-tab.on").backgroundColor }; });
+    return { heroTone: getComputedStyle(document.documentElement).getPropertyValue("--hero").trim().toLowerCase(), big: cs("#leftBig").color, add: cs('.hero-panel [data-go-add]').backgroundColor, plus: getComputedStyle(document.querySelector("#dkPlus"), "::before").backgroundColor, bubble: cs("#dock .dk-lens").backgroundColor }; });
   check(/^rgba\(255, 255, 255, \.55\)$/.test(look.heroTone), "the top of the Dashboard is a frosted-glass layer", look.heroTone);
   check(look.big === "rgb(15, 20, 36)", "the amount is dark navy ink on the glass", look.big);
   check(look.add === "rgba(110, 145, 255, 0.35)" && look.plus === "rgba(110, 145, 255, 0.35)", "Add and the + disc are tinted crystal pills", look);

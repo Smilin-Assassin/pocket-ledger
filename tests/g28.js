@@ -18,7 +18,7 @@ E(prev, 12, 40, "Transport", "Taxi", { maybeDup: "e4" });              // possib
 (async () => {
   console.log("g28 (v65): the dock: two islands, the + disc in the middle, the tab you're on stretches (or gets a tag)");
   const shape = () => p.evaluate(() => { const d = document.getElementById("dock"), i = [...d.querySelectorAll(".dk-isl")], b = document.getElementById("dkPlus").getBoundingClientRect(), on = d.querySelector(".dk-tab.on"), lb = on && on.querySelector(".lbl").getBoundingClientRect(), t = on && on.getBoundingClientRect(), isl = on && on.closest(".dk-isl").getBoundingClientRect();
-    return { mode: d.dataset.mode, per: i.map(x => x.children.length), mid: Math.abs((b.left + b.right) / 2 - innerWidth / 2), lblInside: !!on && lb.width > 20 && lb.left >= isl.left - 1 && lb.right <= isl.right + 1, tab: t && Math.round(t.width) }; });
+    return { mode: d.dataset.mode, per: i.map(x => x.querySelectorAll(".dk-tab").length), mid: Math.abs((b.left + b.right) / 2 - innerWidth / 2), lblInside: !!on && lb.width > 20 && lb.left >= isl.left - 1 && lb.right <= isl.right + 1, tab: t && Math.round(t.width) }; });
   let T = await start({ seed, users: { "tom@x.com": "secret12" }, context: { viewport: { width: 390, height: 844 } } }), { p, check } = T;
   await T.login("tom@x.com", "#home"); await p.waitForTimeout(1500);
   let s = await shape();

@@ -637,8 +637,8 @@ html { -webkit-tap-highlight-color: transparent; }
   /* tag: the name floats above the chip */
   .dk:not([data-mode="stretch"]) .dk-tab .lbl { position: absolute; left: 50%; top: -34px; transform: translateX(-50%); width: auto; padding: 4px 10px; border-radius: 999px; background: var(--dk-tag); color: var(--dk-tag-ink); font-size: 11px; pointer-events: none; transition: opacity .25s; }
   .dk:not([data-mode="stretch"]) .dk-tab.on .lbl { opacity: 1; }
-  .dk:not([data-mode="stretch"]) .dk-isl:first-child .dk-tab:first-child .lbl { left: 0; transform: none; }
-  .dk:not([data-mode="stretch"]) .dk-isl:last-child .dk-tab:last-child .lbl { left: auto; right: 0; transform: none; }
+  .dk:not([data-mode="stretch"]) .dk-isl:first-child .dk-tab:first-of-type .lbl { left: 0; transform: none; }
+  .dk:not([data-mode="stretch"]) .dk-isl:last-child .dk-tab:last-of-type .lbl { left: auto; right: 0; transform: none; }
   .dk-tab .badge { top: -3px; left: auto; right: -1px; box-shadow: 0 0 0 2px var(--dk-bar); }
   .dk-tab .badge.dot { top: 4px; right: 4px; }
   /* the +: a plain coral disc in the middle; its + turns into a x when it opens */
@@ -1337,6 +1337,15 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; bottom: 
 /* the active dock item and the centre +: the same crystal pill */
 @media (max-width: 899.98px) {
   .dk .dk-tab.on { background: var(--pill-bg); color: var(--pill-ink); -webkit-backdrop-filter: var(--glass-filter-soft); backdrop-filter: var(--glass-filter-soft); box-shadow: var(--pill-rim); }
+  /* the glass lens (js/dock.js): one crystal pill that glides between tabs; the tab's own chip steps aside while it is there */
+  .dk-lens { position: absolute; left: 0; top: 2px; width: 54px; height: 54px; border-radius: 27px; background: var(--pill-bg); -webkit-backdrop-filter: var(--glass-filter-soft); backdrop-filter: var(--glass-filter-soft); box-shadow: var(--pill-rim); pointer-events: none; z-index: 0; transform-origin: 50% 50%; overflow: hidden; will-change: transform, width; }
+  .dk-lens::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .55) 50%, transparent 70%); transform: translateX(-120%); opacity: 0; }
+  .dk-lens.pop::after { animation: lensSheen .75s ease-out; }
+  @keyframes lensSheen { 0% { transform: translateX(-120%); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateX(120%); opacity: 0; } }
+  .dk[data-lens] .dk-tab { z-index: 1; }
+  .dk[data-lens] .dk-tab.on { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .dk-tab svg { transition: transform .3s var(--spring-ease, ease); }
+  .dk-tab:active svg, .dk-tab.hover svg { transform: scale(.88); }
   .dk-plus { color: var(--pill-ink); }
   .dk-plus::before { content: ""; position: absolute; left: 5px; top: 5px; width: 62px; height: 62px; border-radius: 50%; background: var(--pill-bg); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--pill-rim); transition: scale .4s var(--spring-ease, ease); }
   .dk-plus.down::before { scale: .92; transition-duration: .12s; }
@@ -1353,6 +1362,7 @@ body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; bottom: 
     --pill-bg: var(--accent); --pill-ink: var(--accent-ink); --pill-rim: 0 0 0 0 transparent; --glass-spec: 0 0 0 0 transparent; }
 }
 /* fallback 2: the phone asks for less transparency (Android 15+, iOS, desktop settings): same plain surfaces, no mesh */
+@media (prefers-reduced-motion: reduce) { .dk-lens.pop::after { animation: none; } .dk-tab svg { transition: none; } }
 @media (prefers-reduced-transparency: reduce) {
   :root:root:root { --glass-bg: var(--surface); --glass-bg-strong: var(--surface); --glass-card: var(--surface); --glass-btn: var(--sunk); --hero: var(--surface);
     --glass-toast: var(--glass-toast-solid); --glass-filter: none; --glass-filter-card: none; --glass-filter-soft: none; --glass-scrim: rgba(0, 0, 0, .45);

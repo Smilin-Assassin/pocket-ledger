@@ -34,6 +34,22 @@ const { start, loadState, URL0 } = require("./lib");
   const halo = await p.evaluate(() => [".hero-panel [data-go-add]", ".primary"].map(q => { const e = document.querySelector(q); return e ? getComputedStyle(e).boxShadow : ""; }).join(" | "));
   check(!/rgba?\(45, 85, 240/.test(halo) && !/color\(srgb/.test(halo), "no coloured glow under the Add and primary buttons", halo);
 
+
+  // v85: the glass lens glides to the tab you tap (phone) and the old chip steps aside
+  const lensTest = async () => {
+    const q = () => p.evaluate(() => { const l = document.querySelector("#dock .dk-lens"), on = document.querySelector("#dock .dk-tab.on"); if (!l || !on) return null; const a = l.getBoundingClientRect(), b = on.getBoundingClientRect(); return { dx: Math.round(Math.abs((a.left + a.right) / 2 - (b.left + b.right) / 2)), dw: Math.round(Math.abs(a.width - b.width)), chip: getComputedStyle(on).backgroundColor, inside: l.parentElement === on.parentElement }; });
+    let r = await q();
+    check(r && r.dx <= 1 && r.dw <= 1 && r.inside && r.chip === "rgba(0, 0, 0, 0)", "the lens sits exactly behind the current tab", r);
+    await p.click("#dock [data-p=entries]"); await p.waitForTimeout(120);
+    const mid = await q();
+    await p.waitForTimeout(1200); r = await q();
+    check(r && r.dx <= 1 && r.dw <= 1 && r.inside, "after tapping Entries the lens settles behind Entries", r);
+    check(mid && (mid.dx > 1 || mid.dw > 1), "...having glided there (it was still moving 120 ms in)", mid);
+    await p.click("#dock [data-p=home]"); await p.waitForTimeout(1200); r = await q();
+    check(r && r.dx <= 1 && r.dw <= 1, "and back to the Dashboard", r);
+  };
+  await lensTest();
+
   // Settings › Appearance › Glass: Full glass (default) or Light glass
   await T.nav("settings/look");
   check(await attr("data-glass") === "full", "Full glass is the default", await attr("data-glass"));

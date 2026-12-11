@@ -48,6 +48,49 @@ export function buildDock() {
   dock.dataset.n = list.length;
   tabs = [...dock.querySelectorAll(".dk-tab")];
   renderMore(); dockBadges(); measure(); requestAnimationFrame(measure);
+  makeLens();
+}
+// ---------- the glass lens (v85): the current tab's crystal pill is one piece of glass that glides to the tab you tap ----------
+// It lives inside the island of the current tab and follows that tab's real position on a spring (the tab itself stretches
+// to show its name, so the lens keeps chasing it until both settle). The leading edge moves first, so it stretches on the
+// way and squares up again on arrival, like the side menu's highlight. Reduced motion: it simply jumps there.
+const LL = new Spring(0), LR = new Spring(0);
+let lens = null, lensPop = 0;
+function makeLens() {
+  if (!dock || !isPhone()) { if (dock) delete dock.dataset.lens; lens = null; return; }
+  lens = document.createElement("i"); lens.className = "dk-lens"; lens.setAttribute("aria-hidden", "true");
+  const on = tabs.find(t => t.classList.contains("on"));
+  (on ? on.parentElement : dock.querySelector(".dk-isl")).appendChild(lens);
+  dock.dataset.lens = "1"; lens.style.opacity = on ? 1 : 0;
+  kickLens(true);
+}
+function aimLens() {
+  const on = tabs.find(t => t.classList.contains("on"));
+  if (!on || on.offsetParent === null || !lens) { if (lens) lens.style.opacity = 0; return false; }
+  let moved = false;
+  if (lens.parentElement !== on.parentElement) { on.parentElement.appendChild(lens); moved = true; }
+  lens.style.opacity = 1; lens.style.top = on.offsetTop + "px"; lens.style.height = on.offsetHeight + "px";
+  LL.t = on.offsetLeft; LR.t = on.offsetLeft + on.offsetWidth;
+  if (moved) { LL.snap(); LR.snap(); }
+  return true;
+}
+const lensClock = clock(dt => {
+  if (!lens || !isPhone()) return false;
+  const has = aimLens(); if (!has) return false;
+  const { k, zeta, trail } = params(), right = (LL.t + LR.t) / 2 > (LL.x + LR.x) / 2, lead = right ? LR : LL, follow = right ? LL : LR;
+  lead.k = k * 1.15; lead.z = zeta; follow.k = k * trail * trail; follow.z = Math.min(1.2, zeta + (1 - trail) * .25);
+  LL.run(dt); LR.run(dt);
+  const w = Math.max(8, LR.x - LL.x), rest = Math.max(8, LR.t - LL.t), sq = 1 - Math.min(.1, Math.max(0, w - rest) / rest * .18);
+  lens.style.width = w.toFixed(2) + "px";
+  lens.style.transform = `translate3d(${LL.x.toFixed(2)}px,0,0) scaleY(${sq.toFixed(4)})`;
+  return !(LL.idle() && LR.idle());
+});
+function kickLens(snap) {
+  if (!lens) return;
+  const had = parseFloat(lens.style.opacity) === 1;
+  if (snap || reduced() || !had) { if (aimLens()) { LL.snap(); LR.snap(); lens.style.width = (LR.x - LL.x) + "px"; lens.style.transform = `translate3d(${LL.x}px,0,0)`; } }
+  else if (lensPop !== LL.t) { lensPop = LL.t; lens.classList.remove("pop"); void lens.offsetWidth; lens.classList.add("pop"); }
+  lensClock.kick();
 }
 // how wide each name is, and whether the stretched tab fits inside its island
 function measure() {
@@ -60,7 +103,7 @@ function measure() {
     const w = Math.ceil(l.getBoundingClientRect().width / zoom()); l.style.cssText = keep;
     t.style.setProperty("--lw", w + "px"); widest = Math.max(widest, w);
   });
-  const n = isl.children.length, inner = isl.clientWidth - ISL_PAD * 2;
+  const n = isl.querySelectorAll(".dk-tab").length, inner = isl.clientWidth - ISL_PAD * 2;
   dock.dataset.mode = inner >= (n - 1) * (TAB + TGAP) + widest + 34 ? "stretch" : "tag";
 }
 export function dockBadges() {
@@ -128,7 +171,7 @@ function onPage(id, first) {
   }
   prevPage = id;
   if (dock) {
-    paintTabs();
+    paintTabs(); kickLens(false);
   }
   kickNav(!first);
 }
@@ -178,6 +221,7 @@ export function initDock() {
   if (window.ResizeObserver) { const ro = new ResizeObserver(reNav); ro.observe(nav); nav.querySelectorAll(".nav-brand, a").forEach(el => ro.observe(el)); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(reNav);
   buildDock(); wireDock();
+  if (dock) dock.addEventListener("transitionend", e => { if (e.target.classList && e.target.classList.contains("dk-tab")) kickLens(); });
   // badges are set elsewhere (requests, bills): mirror them on the dock
   const mo = new MutationObserver(() => dockBadges());
   ["settingsBadge", "billsBadge"].forEach(id => { const el = $(id); if (el) mo.observe(el, { attributes: true, attributeFilter: ["hidden"] }); });
