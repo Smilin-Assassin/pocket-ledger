@@ -133,3 +133,6 @@ tests/run-all.sh        # or one test: cd tests && NODE_PATH=$(npm root -g) node
 - Statement imports skip the bank's copy of an accepted transfer (same amount within 2 days).
 - The full card (Accept/Decline) shows only in your own space; in a group you get a one-line note with "Open Me". Sending and accepting don't wait on the server (batched writes that sync in the background).
 - Push: `notifyTransfer`, per-person setting `notify.transfers` (Settings › Notifications › Money sent to you). Needs `firebase deploy --only functions` plus the one-time `add-iam-policy-binding notifytransfer …` command above (new callable).
+
+## React version (preview, v87+)
+Source in `react/` (Vite, React 19, Tailwind 4, TypeScript), built output committed in `next/` and served at `.../pocket-ledger/next/`. It runs beside the old app and shares the same Firebase data. `react/src/data/` holds unchanged copies of the old money code (`store.js`, `util.js`, `actions.js`, plus `spaces.js` taken from `app.js`); only the screens are rewritten (`react/src/pages/`, `react/src/shell/`, `react/src/auth/`). The Liquid Glass kit in `react/src/components/liquid-glass/` is copied as is (MIT) and not edited. Build: `cd react && npx vite build`. Test: `PL_MOCK=1 npx vite build`, serve `/tmp/next-mock`, run `react/smoke-test.cjs`.

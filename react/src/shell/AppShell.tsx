@@ -5,6 +5,8 @@ import { changed } from '@/data/store.js'
 import { monthName, shiftMonth } from '@/data/util.js'
 import { Home } from '@/pages/Home'
 import { Soon } from '@/pages/Soon'
+import { Entries } from '@/pages/Entries'
+import { EntrySheet } from '@/pages/EntrySheet'
 import { IBill, IHome, IList, IMore, IMoon, INext, IPlus, IPrev, ISun } from './icons'
 
 type Page = 'home' | 'entries' | 'bills' | 'more'
@@ -18,6 +20,7 @@ const TABS = [
 export function AppShell() {
   const { ui } = useStore()
   const [page, setPage] = useState<Page>('home')
+  const [sheet, setSheet] = useState<{ id: string | null } | null>(null)
   const [dark, setDark] = useState(document.documentElement.getAttribute('data-theme') === 'dark')
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light')
@@ -36,11 +39,12 @@ export function AppShell() {
         <span className="min-w-36 text-center text-[16px] font-bold">{monthName(ui.month)}</span>
         <GlassButton size="sm" aria-label="Next month" icon={<INext />} onClick={() => go(1)} />
       </div>
-      {page === 'home' ? <Home /> : <Soon name={TABS.find((t) => t.value === page)!.label} />}
+      {page === 'home' ? <Home /> : page === 'entries' ? <Entries onEdit={(id) => setSheet({ id })} /> : <Soon name={TABS.find((t) => t.value === page)!.label} />}
+      {sheet && <EntrySheet editId={sheet.id} onClose={() => setSheet(null)} />}
 
       <nav aria-label="Pages" className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-center gap-3 px-3 pb-[max(14px,env(safe-area-inset-bottom))]">
         <GlassTabs aria-label="Pages" options={TABS.map((t) => ({ ...t, 'aria-label': t.label, label: t.value === page ? t.label : undefined }))} value={page} onValueChange={setPage} size="lg" />
-        <GlassButton aria-label="Add entry" className="size-12 shrink-0 !px-0" icon={<IPlus />} onClick={() => setPage('entries')} />
+        <GlassButton aria-label="Add entry" className="size-12 shrink-0 !px-0" icon={<IPlus />} onClick={() => setSheet({ id: null })} />
       </nav>
     </div>
   )
