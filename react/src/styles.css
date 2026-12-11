@@ -24,7 +24,7 @@ body { margin: 0; color: var(--ink); font-family: 'Nunito', ui-rounded, system-u
 
 /* The page behind the glass: a fine line grid as a real element, so the glass can see it and bend it. */
 .pl-backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; background-color: var(--bg);
-  background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-  background-size: 22px 22px; }
-:root { --grid: rgba(120, 84, 24, .16); }
+  background-image: linear-gradient(to right, var(--grid) 1.5px, transparent 1.5px), linear-gradient(to bottom, var(--grid) 1.5px, transparent 1.5px);
+  background-size: 28px 28px; }
+:root { --grid: rgba(120, 84, 24, .18); }
 :root[data-theme='dark'] { --grid: rgba(255, 214, 140, .14); }
