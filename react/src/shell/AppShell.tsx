@@ -42,10 +42,10 @@ export function AppShell() {
       {page === 'home' ? <Home /> : page === 'entries' ? <Entries onEdit={(id) => setSheet({ id })} /> : <Soon name={TABS.find((t) => t.value === page)!.label} />}
       {sheet && <EntrySheet editId={sheet.id} onClose={() => setSheet(null)} />}
 
-      <nav aria-label="Pages" className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-center gap-3 px-3 pb-[max(14px,env(safe-area-inset-bottom))]">
+      {!sheet && <nav aria-label="Pages" className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-center gap-3 px-3 pb-[max(14px,env(safe-area-inset-bottom))]">
         <GlassTabs aria-label="Pages" options={TABS.map((t) => ({ ...t, 'aria-label': t.label, label: t.value === page ? t.label : undefined }))} value={page} onValueChange={setPage} size="lg" />
         <GlassButton aria-label="Add entry" className="size-12 shrink-0 !px-0" icon={<IPlus />} onClick={() => setSheet({ id: null })} />
-      </nav>
+      </nav>}
     </div>
   )
 }

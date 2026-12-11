@@ -1,4 +1,4 @@
-import { GlassCard } from '@/components/liquid-glass'
+import { Card } from '@/components/Card'
 import { useStore } from '@/data/useStore'
 import {
   monthTotals, totalSavings, inMonth, countsMoney, openBills, openLoans, loanOutstanding, visibleGoals, goalBalance, isAll, groupName, isMine, pname,
@@ -57,7 +57,7 @@ export function Home() {
         {!state.ready && <p className="mt-2 text-sm opacity-60">Loading your numbers…</p>}
       </section>
 
-      <GlassCard className="p-5">
+      <Card className="p-5">
         <h2 className="mb-4 text-lg font-extrabold">This month</h2>
         <div className="grid grid-cols-2 gap-x-4 gap-y-5">
           <Stat label="Income" value={money(t.income)} hint={delta(t.income, prev.income)} />
@@ -65,24 +65,24 @@ export function Home() {
           <Stat label="Saved this month" value={money(t.netSaved)} hint={t.withdraw ? money(t.withdraw) + ' withdrawn' : ' '} />
           <Stat label="Total savings" value={money(totalSavings(isPast ? ui.month : null))} hint={isPast ? 'at end of ' + monthName(ui.month, true) : 'across all goals'} />
         </div>
-      </GlassCard>
+      </Card>
 
       <div className="grid grid-cols-2 gap-4">
-        <GlassCard className="p-4">
+        <Card className="p-4">
           <div className="text-[13px] opacity-70">Bills due</div>
           <div className="text-[18px] font-extrabold">{bills.length ? bills.length + ' due' : 'All clear'}</div>
           <div className="text-xs opacity-60">{bills.length ? (bills[0].r.note || bills[0].r.category) : 'Nothing due soon'}</div>
-        </GlassCard>
-        <GlassCard className="p-4">
+        </Card>
+        <Card className="p-4">
           <div className="text-[13px] opacity-70">Loans</div>
           <div className="num text-[18px] font-extrabold">{loans.length ? money(iOwe, { whole: true }) : 'None'}</div>
           <div className="text-xs opacity-60">{loans.length ? 'owed to you ' + money(owed, { whole: true }) : 'No open loans'}</div>
-        </GlassCard>
-        <GlassCard className="col-span-2 p-4">
+        </Card>
+        <Card className="col-span-2 p-4">
           <div className="text-[13px] opacity-70">Goals</div>
           <div className="text-[18px] font-extrabold">{best ? best.p + '%' : 'None'}</div>
           <div className="text-xs opacity-60">{best ? best.g.name + (gs.length > 1 ? ' and ' + (gs.length - 1) + ' more' : '') : 'No goals yet'}</div>
-        </GlassCard>
+        </Card>
       </div>
     </div>
   )

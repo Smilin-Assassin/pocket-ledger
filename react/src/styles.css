@@ -17,7 +17,14 @@
 }
 html { background: var(--bg); }
 body { margin: 0; color: var(--ink); font-family: 'Nunito', ui-rounded, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
-body::before { content: ''; position: fixed; inset: 0; background: var(--mesh); z-index: -1; pointer-events: none; }
+
 #toast { position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%); z-index: 50; padding: 10px 16px; border-radius: 999px; background: rgba(70,54,30,.88); color: #FBF3E2; font-size: 14px; }
 #toast[hidden] { display: none; }
 .num { font-variant-numeric: tabular-nums; }
+
+/* The page behind the glass: a fine line grid as a real element, so the glass can see it and bend it. */
+.pl-backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; background-color: var(--bg);
+  background-image: linear-gradient(to right, var(--grid) 1px, transparent 1px), linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 22px 22px; }
+:root { --grid: rgba(120, 84, 24, .16); }
+:root[data-theme='dark'] { --grid: rgba(255, 214, 140, .14); }

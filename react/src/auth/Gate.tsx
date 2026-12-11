@@ -1,7 +1,8 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { createUserWithEmailAndPassword, sendPasswordResetEmail, signInWithEmailAndPassword } from 'firebase/auth'
 import { auth } from '@/firebase'
-import { GlassButton, GlassCard } from '@/components/liquid-glass'
+import { GlassButton, } from '@/components/liquid-glass'
+import { Card } from '@/components/Card'
 
 export type GateView = 'loading' | 'signin' | 'invite' | 'setup'
 
@@ -23,11 +24,11 @@ const field = 'h-12 w-full rounded-2xl border border-[var(--line)] bg-white/50 p
 function Frame({ title, children }: { title: string; children: ReactNode }) {
   return (
     <main className="mx-auto flex min-h-dvh max-w-md items-center px-5 py-10">
-      <GlassCard className="w-full p-6">
+      <Card className="w-full p-6">
         <h1 className="mb-1 text-2xl font-extrabold">Pocket Ledger</h1>
         <p className="mb-5 text-sm opacity-70">{title}</p>
         {children}
-      </GlassCard>
+      </Card>
     </main>
   )
 }

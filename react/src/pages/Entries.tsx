@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
-import { GlassButton, GlassCard, GlassTabs } from '@/components/liquid-glass'
+import { GlassButton, GlassTabs } from '@/components/liquid-glass'
+import { Card } from '@/components/Card'
 import { useStore } from '@/data/useStore'
 import { inMonth, canEdit, goalName, pname, isAll, isGroup, addedBy, countsMoney, EAT, mealName } from '@/data/store.js'
 import { removeWithUndo } from '@/data/actions.js'
@@ -48,7 +49,7 @@ export function Entries({ onEdit }: { onEdit: (id: string) => void }) {
       <div className="flex justify-center"><GlassTabs aria-label="Show" options={FILTERS} value={filter} onValueChange={setFilter} size="md" /></div>
       <input className="h-12 w-full rounded-2xl border border-[var(--line)] bg-white/60 px-4 text-[16px] outline-none dark:bg-white/10" placeholder="Search notes, categories, amounts" value={q} onChange={(e) => setQ(e.target.value)} />
       {!state.ready ? <p className="text-sm opacity-60">Loading your entries…</p> : !rows.length ? (
-        <GlassCard className="p-6"><p className="font-bold">Nothing here</p><p className="mt-1 text-sm opacity-70">{q ? 'Nothing matches that search in ' : 'No entries in '}{monthName(ui.month)}.</p></GlassCard>
+        <Card className="p-6"><p className="font-bold">Nothing here</p><p className="mt-1 text-sm opacity-70">{q ? 'Nothing matches that search in ' : 'No entries in '}{monthName(ui.month)}.</p></Card>
       ) : (
         <>
           <div className="flex flex-wrap items-baseline justify-between gap-2 px-1 text-sm">
@@ -58,7 +59,7 @@ export function Entries({ onEdit }: { onEdit: (id: string) => void }) {
           {groups.map(([date, list]) => (
             <section key={date}>
               <h3 className="mb-2 px-1 text-[13px] font-bold opacity-70">{fmtDate(date)}</h3>
-              <GlassCard className="divide-y divide-[var(--line)] overflow-hidden !p-0">
+              <div className="divide-y divide-[var(--line)] overflow-hidden rounded-[24px] border border-[var(--line)] bg-white/45 dark:bg-white/5">
                 {list.map((e) => {
                   const m = META[e.type] || ['var(--c6)', '', '']
                   const editable = canEdit(e)
@@ -83,7 +84,7 @@ export function Entries({ onEdit }: { onEdit: (id: string) => void }) {
                     </div>
                   )
                 })}
-              </GlassCard>
+              </div>
             </section>
           ))}
           {rows.length > 300 && <p className="text-center text-sm opacity-60">Showing the newest 300 of {rows.length}.</p>}
