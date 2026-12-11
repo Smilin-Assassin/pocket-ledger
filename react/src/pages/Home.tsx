@@ -49,9 +49,9 @@ export function Home() {
       <section className="flex flex-col items-center">
         <div className="relative size-64">
           <Ring rows={rows} />
-          <div className="absolute inset-0 flex flex-col items-center justify-center px-14 text-center">
+          <div className="absolute inset-0 flex flex-col items-center justify-center px-10 text-center">
             <div className="text-[12px] opacity-70">{heading}</div>
-            <div className={`num text-[24px] leading-tight font-extrabold ${t.left < 0 ? 'text-red-700' : ''}`}>{money(t.left)}</div>
+            <div className={`num whitespace-nowrap text-[19px] leading-tight font-extrabold ${t.left < 0 ? 'text-red-700' : ''}`}>{money(t.left)}</div>
           </div>
         </div>
         {!state.ready && <p className="mt-2 text-sm opacity-60">Loading your numbers…</p>}

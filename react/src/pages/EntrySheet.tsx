@@ -79,7 +79,7 @@ export function EntrySheet({ editId, onClose }: { editId: string | null; onClose
 
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/30" onClick={onClose}>
-      <div className="max-h-[92dvh] w-full max-w-xl overflow-y-auto rounded-t-[28px] bg-[var(--bg)] p-5 pb-8 shadow-2xl" onClick={(ev) => ev.stopPropagation()}>
+      <div className="max-h-[88dvh] w-full max-w-xl overflow-y-auto rounded-t-[28px] bg-[var(--bg)] p-5 pb-8 shadow-2xl" onClick={(ev) => ev.stopPropagation()}>
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-xl font-extrabold">{old ? 'Edit entry' : 'Add an entry'}</h2>
           <GlassButton size="sm" onClick={onClose}>Close</GlassButton>
@@ -87,7 +87,7 @@ export function EntrySheet({ editId, onClose }: { editId: string | null; onClose
         <div className="mb-4 flex justify-center">
           <GlassTabs aria-label="Type" options={TYPES} value={type} onValueChange={setType} size="md" />
         </div>
-        <div className="grid gap-3">
+        <div className="grid gap-3" onFocus={(ev) => (ev.target as HTMLElement).scrollIntoView?.({ block: "center", behavior: "smooth" })}>
           <input className={field} inputMode="decimal" placeholder="Amount" value={amount} autoFocus onChange={(e) => setAmount(e.target.value)} />
           {goalMode ? (
             <select className={field} value={goal} onChange={(e) => setGoal(e.target.value)}>
@@ -103,7 +103,7 @@ export function EntrySheet({ editId, onClose }: { editId: string | null; onClose
           <input className={field} type="date" value={date} onChange={(e) => setDate(e.target.value)} />
           <input className={field} placeholder="Note (optional)" value={note} onChange={(e) => setNote(e.target.value)} />
           {err && <p className="text-sm text-red-700" role="alert">{err}</p>}
-          <GlassButton size="lg" className="mt-1" onClick={submit}>{old ? 'Update' : 'Add'}</GlassButton>
+          <div className="sticky bottom-0 -mx-1 bg-[var(--bg)] px-1 pb-1 pt-2"><GlassButton size="lg" className="w-full" onClick={submit}>{old ? 'Update' : 'Add'}</GlassButton></div>
         </div>
       </div>
     </div>
