@@ -21,12 +21,27 @@ const { start, loadState } = require("../tests/lib");
   check((await p.innerText("body")).includes("Who is it with?"), "a loan without a name is refused");
   await p.fill('input[placeholder^="Who did you"]', "Zed Test"); await p.click('button:has-text("Save loan")'); await p.waitForTimeout(900);
   check((await p.innerText("body")).includes("Lent to Zed Test"), "new loan shows in Loans");
-  await p.click('button:has-text("They paid some back")'); await p.waitForTimeout(300);
+  await p.locator('xpath=//b[contains(., "Zed Test")]/ancestor::div[contains(@class,"px-4")][1]//button[contains(., "paid some back")]').click(); await p.waitForTimeout(300);
   await p.fill('input[aria-label="Amount paid back"]', "400");
   await p.click('button:has-text("Save"):not([aria-label])'); await p.waitForTimeout(900);
-  check((await p.innerText("body")).includes("600.00 left"), "repayment reduces what is left");
-  await p.click('button[aria-label="Delete this loan"]'); await p.waitForTimeout(800);
-  check(!(await p.innerText("body")).includes("Lent to Zed Test"), "deleting the loan removes it");
+  { const t = await p.innerText("body"); check(t.includes("600.00 left"), "repayment reduces what is left", t.replace(/\n/g," | ").slice(0,500)); }
+  await p.locator('xpath=//b[contains(., "Zed Test")]/ancestor::div[contains(@class,"px-4")][1]//button[@aria-label="Delete this loan"]').click(); await p.waitForTimeout(800);
+  { const t = await p.innerText("body"); check(!t.includes("Lent to Zed Test"), "deleting the loan removes it", t.slice(0, 600)); }
+  await p.click('button[aria-label="Back"]'); await p.waitForTimeout(300);
+  // Goals: create, add money toward it, delete
+  await p.click('button:has-text("Goals")'); await p.waitForTimeout(500);
+  await p.click('button:has-text("New goal")'); await p.waitForTimeout(400);
+  await p.click('button:has-text("Create goal")'); await p.waitForTimeout(300);
+  check((await p.innerText("body")).includes("Give the goal a name."), "a goal without a name is refused");
+  await p.fill('input[placeholder^="Goal name"]', "Zed Phone"); await p.fill('input[placeholder="Target amount"]', "1000");
+  await p.click('button:has-text("Create goal")'); await p.waitForTimeout(900);
+  check((await p.innerText("body")).includes("Zed Phone"), "new goal shows in Goals");
+  const card = p.locator('div:has(> div > b:has-text("Zed Phone"))').last();
+  await p.locator('button:has-text("Add money")').last().click(); await p.waitForTimeout(500);
+  await p.fill('input[placeholder="Amount"]', "250"); await p.click('button.w-full:has-text("Add")'); await p.waitForTimeout(900);
+  check((await p.innerText("body")).includes("25%"), "money added toward the goal shows as 25%");
+  await p.locator('button[aria-label="Delete goal"]').last().click(); await p.waitForTimeout(800);
+  check(!(await p.innerText("body")).includes("Zed Phone"), "deleting the goal removes it");
   await p.click('button[aria-label="Back"]'); await p.waitForTimeout(300);
   // Add, see, edit and delete an entry
   await p.click('button[aria-label="Add entry"]'); await p.waitForTimeout(500);

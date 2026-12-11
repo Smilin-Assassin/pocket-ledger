@@ -26,14 +26,14 @@ const TYPES = [
 const field = 'h-12 w-full rounded-2xl border border-[var(--line)] bg-white/60 px-4 text-[16px] outline-none dark:bg-white/10'
 
 /** Add or edit one entry. The rules are the old form's: amount limits, date check, double-tap check for a likely repeat, withdraw limit. */
-export function EntrySheet({ editId, onClose }: { editId: string | null; onClose: () => void }) {
+export function EntrySheet({ editId, onClose, preset }: { editId: string | null; onClose: () => void; preset?: { type: T; goalId: string } }) {
   const old = useMemo(() => (editId ? state.entries.find((x: any) => x.id === editId) : null), [editId])
-  const [type, setType] = useState<T>((old && ['expense', 'income', 'save', 'withdraw'].includes(old.type) ? old.type : 'expense') as T)
+  const [type, setType] = useState<T>((old && ['expense', 'income', 'save', 'withdraw'].includes(old.type) ? old.type : preset?.type || 'expense') as T)
   const [amount, setAmount] = useState(old ? String(old.amount) : '')
   const [date, setDate] = useState(old?.date || todayISO())
   const [note, setNote] = useState(old?.note || '')
   const [cat, setCat] = useState(old?.category && !['Savings', 'Moved'].includes(old.category) ? old.category : '')
-  const [goal, setGoal] = useState(old?.goalId || '')
+  const [goal, setGoal] = useState(old?.goalId || preset?.goalId || '')
   const [err, setErr] = useState('')
   const [repeatSig, setRepeatSig] = useState('')
   const goalMode = type === 'save' || type === 'withdraw'

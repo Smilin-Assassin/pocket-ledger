@@ -1,9 +1,9 @@
 import { Card } from '@/components/Card'
 
-export type Sub = 'loans'
+export type Sub = 'loans' | 'goals'
 const ITEMS: { id: Sub | null; label: string; note: string }[] = [
   { id: 'loans', label: 'Loans', note: 'Money you lent or borrowed, and paying it back' },
-  { id: null, label: 'Goals', note: 'Saving towards something' },
+  { id: 'goals', label: 'Goals', note: 'Saving towards something' },
   { id: null, label: 'Settings', note: 'Currency, people and backup' },
 ]
 
@@ -19,7 +19,7 @@ export function More({ onOpen }: { onOpen: (s: Sub) => void }) {
           </button>
         ))}
       </div>
-      <Card className="p-5"><p className="text-sm opacity-70">The rest of these pages isn't in the React version yet. They're coming next. Your current app still has them.</p></Card>
+      <Card className="p-5"><p className="text-sm opacity-70">Settings isn't in the React version yet. They're coming next. Your current app still has them.</p></Card>
     </div>
   )
 }

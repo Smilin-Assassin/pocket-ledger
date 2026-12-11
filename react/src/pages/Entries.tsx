@@ -59,7 +59,7 @@ export function Entries({ onEdit }: { onEdit: (id: string) => void }) {
           {groups.map(([date, list]) => (
             <section key={date}>
               <h3 className="mb-2 px-1 text-[13px] font-bold opacity-70">{fmtDate(date)}</h3>
-              <div className="divide-y divide-[var(--line)] overflow-hidden rounded-[24px] border border-[var(--line)] bg-white/45 dark:bg-white/5">
+              <Card className="divide-y divide-[var(--line)]">
                 {list.map((e) => {
                   const m = META[e.type] || ['var(--c6)', '', '']
                   const editable = canEdit(e)
@@ -84,7 +84,7 @@ export function Entries({ onEdit }: { onEdit: (id: string) => void }) {
                     </div>
                   )
                 })}
-              </div>
+              </Card>
             </section>
           ))}
           {rows.length > 300 && <p className="text-center text-sm opacity-60">Showing the newest 300 of {rows.length}.</p>}
