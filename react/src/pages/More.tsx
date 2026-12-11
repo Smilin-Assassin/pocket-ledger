@@ -1,4 +1,4 @@
-import { Card } from '@/components/Card'
+import { Card, Panel } from '@/components/Card'
 
 export type Sub = 'loans' | 'goals'
 const ITEMS: { id: Sub | null; label: string; note: string }[] = [
@@ -10,7 +10,7 @@ const ITEMS: { id: Sub | null; label: string; note: string }[] = [
 export function More({ onOpen }: { onOpen: (s: Sub) => void }) {
   return (
     <div className="grid gap-4">
-      <div className="divide-y divide-[var(--line)] overflow-hidden rounded-[24px] border border-[var(--line)] bg-white/45 dark:bg-white/5">
+      <Panel>
         {ITEMS.map((i) => (
           <button key={i.label} type="button" disabled={!i.id} onClick={() => i.id && onOpen(i.id)}
             className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left disabled:opacity-50">
@@ -18,7 +18,7 @@ export function More({ onOpen }: { onOpen: (s: Sub) => void }) {
             <span aria-hidden className="text-xl opacity-50">{i.id ? '›' : ''}</span>
           </button>
         ))}
-      </div>
+      </Panel>
       <Card className="p-5"><p className="text-sm opacity-70">Settings isn't in the React version yet. They're coming next. Your current app still has them.</p></Card>
     </div>
   )

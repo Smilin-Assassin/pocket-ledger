@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { GlassButton } from '@/components/liquid-glass'
-import { Card } from '@/components/Card'
+import { Card, Panel } from '@/components/Card'
 import { useStore } from '@/data/useStore'
 import {
   state as S, db, isAll, pname, canEdit, openBills, billStatus, billDone, remindDays, dueText, recurringMonth, recEntryId,
@@ -9,7 +9,6 @@ import { payBill, skipBill, removeWithUndo } from '@/data/actions.js'
 import { money, num, monthKey, monthName, dateIn, toast, saveFile } from '@/data/util.js'
 
 const DOT: Record<string, string> = { green: '#2E9E6B', amber: '#E0A030', red: '#C0392B', done: '#9A9A9A', off: '#CFCFCF' }
-const panel = 'divide-y divide-[var(--line)] overflow-hidden rounded-[24px] border border-[var(--line)] bg-white/45 dark:bg-white/5'
 const Dot = ({ c }: { c: string }) => <span className="mt-1.5 size-3 shrink-0 rounded-full" style={{ background: DOT[c] || DOT.green }} />
 const amountInput = 'h-10 w-24 rounded-xl border border-[var(--line)] bg-white/70 px-3 text-[16px] outline-none dark:bg-white/10'
 
@@ -42,7 +41,7 @@ export function Bills({ onAdd }: { onAdd: () => void }) {
       <section>
         <h3 className="mb-2 px-1 text-[13px] font-bold opacity-70">Due soon</h3>
         {!due.length ? <Card className="p-5"><b>All clear</b><p className="mt-1 text-sm opacity-70">Nothing is due soon.</p></Card> : (
-          <div className={panel}>
+          <Panel>
             {due.map((b) => {
               const key = b.r.id + '|' + b.k, mine = canEdit(b.r), isPaying = paying === key
               return (
@@ -67,7 +66,7 @@ export function Bills({ onAdd }: { onAdd: () => void }) {
                 </div>
               )
             })}
-          </div>
+          </Panel>
         )}
       </section>
 
@@ -80,7 +79,7 @@ export function Bills({ onAdd }: { onAdd: () => void }) {
                 <div key={l}><small className="block opacity-70">{l}</small><b className="num text-[15px]">{money(v)}</b></div>
               ))}
             </Card>
-            <div className={panel}>
+            <Panel>
               {m.items.map((i: any) => {
                 const r = i.r, mine = canEdit(r), st = i.status === 'due' ? billStatus(r, k) : null
                 const dot = i.status === 'paid' ? 'done' : i.status === 'skipped' ? 'off' : st.left < 0 ? 'red' : st.level
@@ -98,7 +97,7 @@ export function Bills({ onAdd }: { onAdd: () => void }) {
                   </div>
                 )
               })}
-            </div>
+            </Panel>
           </>
         )}
       </section>
@@ -106,7 +105,7 @@ export function Bills({ onAdd }: { onAdd: () => void }) {
       <section>
         <h3 className="mb-2 px-1 text-[13px] font-bold opacity-70">All bills and reminders</h3>
         {!list.length ? <p className="px-1 text-sm opacity-70">No bills or reminders yet. Add rent, phone, electricity or water.</p> : (
-          <div className={panel}>
+          <Panel>
             {list.map((r) => {
               const kk = r.startMonth && r.startMonth > now ? r.startMonth : now
               const done = billDone(r, kk), st = billStatus(r, kk), mine = canEdit(r)
@@ -127,7 +126,7 @@ export function Bills({ onAdd }: { onAdd: () => void }) {
                 </div>
               )
             })}
-          </div>
+          </Panel>
         )}
       </section>
     </div>

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { GlassButton, GlassTabs } from '@/components/liquid-glass'
-import { Card } from '@/components/Card'
+import { Card, Panel } from '@/components/Card'
 import { useStore } from '@/data/useStore'
 import { inMonth, canEdit, goalName, pname, isAll, isGroup, addedBy, countsMoney, EAT, mealName } from '@/data/store.js'
 import { removeWithUndo } from '@/data/actions.js'
@@ -59,7 +59,7 @@ export function Entries({ onEdit }: { onEdit: (id: string) => void }) {
           {groups.map(([date, list]) => (
             <section key={date}>
               <h3 className="mb-2 px-1 text-[13px] font-bold opacity-70">{fmtDate(date)}</h3>
-              <Card className="divide-y divide-[var(--line)]">
+              <Panel>
                 {list.map((e) => {
                   const m = META[e.type] || ['var(--c6)', '', '']
                   const editable = canEdit(e)
@@ -84,7 +84,7 @@ export function Entries({ onEdit }: { onEdit: (id: string) => void }) {
                     </div>
                   )
                 })}
-              </Card>
+              </Panel>
             </section>
           ))}
           {rows.length > 300 && <p className="text-center text-sm opacity-60">Showing the newest 300 of {rows.length}.</p>}

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { GlassButton } from '@/components/liquid-glass'
-import { Card } from '@/components/Card'
+import { Card, Panel } from '@/components/Card'
 import { useStore } from '@/data/useStore'
 import { state as S, db, isAll, pname, canEdit, loansFor, loanOutstanding } from '@/data/store.js'
 import { recordRepayment, removeLoanWithUndo, removeWithUndo } from '@/data/actions.js'
@@ -71,7 +71,6 @@ export function Loans({ onAdd }: { onAdd: () => void }) {
   const open = mine.filter((l) => loanOutstanding(l) > 0.004).sort((x, y) => (x.due || '9999').localeCompare(y.due || '9999'))
   const done = mine.filter((l) => loanOutstanding(l) <= 0.004)
   const lentOpen = open.filter((l) => l.direction === 'lent'), borrowedOpen = open.filter((l) => l.direction === 'borrowed')
-  const panel = 'divide-y divide-[var(--line)] overflow-hidden rounded-[24px] border border-[var(--line)] bg-white/45 dark:bg-white/5'
   return (
     <div className="grid gap-5">
       {!state.readOnly && <div className="flex justify-end"><GlassButton size="md" className="font-extrabold" onClick={onAdd}>Add a loan</GlassButton></div>}
@@ -79,11 +78,11 @@ export function Loans({ onAdd }: { onAdd: () => void }) {
         <div><small className="block opacity-70">Owed to {isAll() ? 'the group' : 'you'}</small><b className="num text-[15px]">{money(sum(lentOpen, loanOutstanding))}</b><small className="block opacity-60">{lentOpen.length} open</small></div>
         <div><small className="block opacity-70">{isAll() ? 'Owed by the group' : 'You owe'}</small><b className="num text-[15px]">{money(sum(borrowedOpen, loanOutstanding))}</b><small className="block opacity-60">{borrowedOpen.length} open</small></div>
       </Card>
-      {open.length ? <div className={panel}>{open.map((l) => <LoanCard key={l.id} l={l} state={state} />)}</div>
+      {open.length ? <Panel>{open.map((l) => <LoanCard key={l.id} l={l} state={state} />)}</Panel>
         : <Card className="p-5"><b>No open loans.</b><p className="mt-1 text-sm opacity-70">Loans are kept separate from "left to spend" unless you choose otherwise.</p></Card>}
       {done.length > 0 && (
         <details><summary className="cursor-pointer px-1 text-[13px] font-bold opacity-70">{done.length} paid-off loan{done.length === 1 ? '' : 's'}</summary>
-          <div className={panel + ' mt-2'}>{done.map((l) => <LoanCard key={l.id} l={l} state={state} />)}</div>
+          <div className="mt-2"><Panel>{done.map((l) => <LoanCard key={l.id} l={l} state={state} />)}</Panel></div>
         </details>
       )}
     </div>
