@@ -1,5 +1,5 @@
 // Pocket Ledger service worker: makes the app open offline and installable.
-const VERSION = "pl-v86";
+const VERSION = "pl-v87";
 const SHELL = ["./", "./index.html", "./app.js", "./config.js", "./manifest.webmanifest", "./css/app.css",
   "./js/main.js", "./js/util.js", "./js/store.js", "./js/actions.js", "./js/shell.js", "./js/gemini.js", "./js/scan.js", "./js/chat.js",
   "./js/lock.js", "./js/notify.js", "./js/backup.js", "./js/transfers.js", "./js/motion.js", "./js/dock.js", "./js/quick.js", "./js/smart.js", "./js/categories.js", "./js/fold.js", "./js/picker.js", "./js/swipe.js", "./js/erase.js", "./js/delight.js", "./js/theme.js", "./js/arcade.js", "./js/splash.js",
@@ -49,6 +49,8 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   // Live services (sign-in, database sync, scanning) always go to the network.
   if (/googleapis\.com$|firebaseio\.com$|firebaseapp\.com$/.test(url.hostname) && url.hostname !== "fonts.googleapis.com") return;
+  // The React preview (next/) manages itself; leave it to the network.
+  if (url.origin === location.origin && /\/next\//.test(url.pathname)) return;
   if (url.origin === location.origin) {
     // App files open from the copy saved with this release (v70), so the app starts at once, also on a weak signal.
     // An update is a new sw.js: it saves the whole new release, takes over, and the open page refreshes itself (app.js).

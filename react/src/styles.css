@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root {
+  --bg: #FBF6EC; --ink: #2A1D08; --ink-2: #54442A; --ink-3: #6E5C3E; --line: #E8DCC3;
+  --accent: #A8610A; --accent-ink: #FFFFFF; --hl: #FCE9BE; --hl-ink: #4A2E00;
+  --c1: #E7A23C; --c2: #F3CE5C; --c3: #3CB5A0; --c4: #E26D4F; --c5: #E58AA0; --c6: #C9BEA6;
+  --mesh: radial-gradient(62% 46% at 4% 2%, rgba(255,200,87,.50), transparent 70%),
+          radial-gradient(54% 44% at 100% 14%, rgba(255,168,98,.36), transparent 70%),
+          radial-gradient(64% 48% at 82% 100%, rgba(255,238,206,.95), transparent 72%),
+          radial-gradient(46% 38% at 0% 90%, rgba(244,196,120,.40), transparent 70%);
+  --card: rgba(255,255,255,.55);
+}
+:root[data-theme='dark'] {
+  --bg: #0D0A06; --ink: #FBF3E2; --ink-2: #D8CBB0; --ink-3: #B3A583; --line: #3A2E1C;
+  --accent: #F5B94A; --accent-ink: #2B1A00; --hl: #4D3612; --hl-ink: #FFE9BD;
+  --c1: #F2B24A; --c2: #F7D56E; --c3: #4FD1B2; --c4: #F08A6A; --c5: #F2A0B4; --c6: #8A7E66;
+  --mesh: radial-gradient(62% 46% at 4% 2%, rgba(176,108,18,.60), transparent 70%),
+          radial-gradient(54% 44% at 100% 14%, rgba(222,130,40,.42), transparent 70%),
+          radial-gradient(64% 48% at 82% 100%, rgba(140,84,12,.50), transparent 72%),
+          radial-gradient(46% 38% at 0% 90%, rgba(255,190,80,.22), transparent 70%);
+  --card: rgba(255,255,255,.06);
+}
+html { background: var(--bg); }
+body { margin: 0; color: var(--ink); font-family: 'Nunito', ui-rounded, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+body::before { content: ''; position: fixed; inset: 0; background: var(--mesh); z-index: -1; pointer-events: none; }
+#toast { position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%); z-index: 50; padding: 10px 16px; border-radius: 999px; background: rgba(70,54,30,.88); color: #FBF3E2; font-size: 14px; }
+#toast[hidden] { display: none; }
+.num { font-variant-numeric: tabular-nums; }
